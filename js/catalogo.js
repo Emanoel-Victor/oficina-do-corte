@@ -1,8 +1,18 @@
 
+import { supabase } from "./supabase-config.js";
+
 console.log("CATÁLOGO DE SERVIÇOS CARREGADO!");
 
-const CHAVE_CATALOGO = "servicosOficinaDoCorte";
-const listaCatalogo = document.getElementById("listaCatalogo");
+// ==========================================
+// ELEMENTOS DA PÁGINA
+// ==========================================
+
+const listaCatalogo =
+    document.getElementById("listaCatalogo");
+
+// ==========================================
+// FORMATAÇÃO DE PREÇOS
+// ==========================================
 
 function formatarMoeda(valor) {
     return Number(valor).toLocaleString("pt-BR", {
@@ -10,6 +20,10 @@ function formatarMoeda(valor) {
         currency: "BRL"
     });
 }
+
+// ==========================================
+// ÍCONES DOS SERVIÇOS
+// ==========================================
 
 function obterIcone(nome) {
     const texto = nome.toLowerCase();
@@ -25,20 +39,35 @@ function obterIcone(nome) {
     return "✂";
 }
 
-function buscarServicos() {
-    const dados = localStorage.getItem(CHAVE_CATALOGO);
+// ==========================================
+// BUSCAR SERVIÇOS NO SUPABASE
+// ==========================================
 
-    if (!dados) {
-        throw new Error("Nenhum serviço cadastrado.");
+async function buscarServicos() {
+    const { data, error } = await supabase
+        .from("servicos")
+        .select("id, nome, preco, duracao, ativo")
+        .eq("ativo", true)
+        .order("nome", { ascending: true });
+
+    if (error) {
+        console.error(
+            "Erro ao consultar serviços:",
+            error
+        );
+
+        throw new Error(
+            "Não foi possível consultar os serviços."
+        );
     }
 
-    const servicos = JSON.parse(dados);
-
-    if (!Array.isArray(servicos)) {
-        throw new Error("Cadastro de serviços inválido.");
+    if (!Array.isArray(data)) {
+        throw new Error(
+            "Resposta inválida do Supabase."
+        );
     }
 
-    return servicos.filter(function(servico) {
+    return data.filter(function(servico) {
         return (
             servico &&
             servico.ativo === true &&
@@ -49,6 +78,10 @@ function buscarServicos() {
         );
     });
 }
+
+// ==========================================
+// CRIAR CARTÃO DE SERVIÇO
+// ==========================================
 
 function criarCartao(servico) {
     const cartao = document.createElement("article");
@@ -106,11 +139,30 @@ function criarCartao(servico) {
     return cartao;
 }
 
-function carregarCatalogo() {
+// ==========================================
+// CARREGAR CATÁLOGO
+// ==========================================
+
+async function carregarCatalogo() {
+    if (!listaCatalogo) {
+        console.error(
+            "Elemento listaCatalogo não encontrado."
+        );
+        return;
+    }
+
     listaCatalogo.replaceChildren();
 
+    const carregando = document.createElement("p");
+    carregando.className = "mensagem-vazia";
+    carregando.textContent = "Carregando serviços...";
+
+    listaCatalogo.appendChild(carregando);
+
     try {
-        const servicos = buscarServicos();
+        const servicos = await buscarServicos();
+
+        listaCatalogo.replaceChildren();
 
         if (servicos.length === 0) {
             const mensagem = document.createElement("p");
@@ -128,8 +180,18 @@ function carregarCatalogo() {
             );
         });
 
+        console.log(
+            "Serviços carregados:",
+            servicos.length
+        );
+
     } catch (erro) {
-        console.error(erro);
+        console.error(
+            "Erro ao carregar catálogo:",
+            erro
+        );
+
+        listaCatalogo.replaceChildren();
 
         const mensagem = document.createElement("p");
         mensagem.className = "mensagem-vazia";
@@ -139,5 +201,9 @@ function carregarCatalogo() {
         listaCatalogo.appendChild(mensagem);
     }
 }
+
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
 
 carregarCatalogo();

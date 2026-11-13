@@ -1,4 +1,6 @@
 
+import { supabase } from "./supabase-config.js";
+
 console.log("MÓDULO DE AGENDAMENTO CARREGADO!");
 
 // ==========================================
@@ -6,7 +8,6 @@ console.log("MÓDULO DE AGENDAMENTO CARREGADO!");
 // ETAPA 1 - ESCOLHA DO SERVIÇO
 // ==========================================
 
-const CHAVE_SERVICOS = "servicosOficinaDoCorte";
 const CHAVE_SELECIONADO = "servicoSelecionado";
 
 const lista = document.getElementById("listaServicos");
@@ -14,6 +15,7 @@ const resumo = document.getElementById("resumo");
 const btnProximo = document.getElementById("btnProximo");
 
 let servicoSelecionado = null;
+let carregando = false;
 
 // ==========================================
 // 1. ÍCONES DOS SERVIÇOS
@@ -48,25 +50,34 @@ function formatarMoeda(valor) {
 }
 
 // ==========================================
-// 3. CARREGAR SERVIÇOS DO PAINEL
+// 3. BUSCAR SERVIÇOS NO SUPABASE
 // ==========================================
 
-function buscarServicos() {
-    const dadosSalvos = localStorage.getItem(CHAVE_SERVICOS);
+async function buscarServicos() {
+    const { data, error } = await supabase
+        .from("servicos")
+        .select("id, nome, preco, duracao, ativo")
+        .eq("ativo", true)
+        .order("id", { ascending: true });
 
-    if (!dadosSalvos) {
+    if (error) {
+        console.error(
+            "Erro ao consultar serviços no Supabase:",
+            error
+        );
+
         throw new Error(
-            "Nenhum serviço cadastrado. Acesse o painel Serviços."
+            "Não foi possível consultar os serviços."
         );
     }
 
-    const registros = JSON.parse(dadosSalvos);
-
-    if (!Array.isArray(registros)) {
-        throw new Error("Cadastro de serviços inválido.");
+    if (!Array.isArray(data)) {
+        throw new Error(
+            "Resposta inválida do Supabase."
+        );
     }
 
-    return registros.filter(function(servico) {
+    return data.filter(function(servico) {
         return (
             servico &&
             servico.ativo === true &&
@@ -83,6 +94,10 @@ function buscarServicos() {
 // ==========================================
 
 function selecionarServico(servico, cartao) {
+    if (carregando) {
+        return;
+    }
+
     document.querySelectorAll(".servico").forEach(function(item) {
         item.classList.remove("selecionado");
 
@@ -94,7 +109,12 @@ function selecionarServico(servico, cartao) {
     });
 
     cartao.classList.add("selecionado");
-    cartao.querySelector(".selecionado-icon").textContent = "●";
+
+    const indicador = cartao.querySelector(".selecionado-icon");
+
+    if (indicador) {
+        indicador.textContent = "●";
+    }
 
     servicoSelecionado = servico;
 
@@ -108,24 +128,38 @@ function selecionarServico(servico, cartao) {
 // 5. MOSTRAR SERVIÇOS NA TELA
 // ==========================================
 
-function renderizarServicos() {
+async function renderizarServicos() {
     lista.replaceChildren();
+
+    servicoSelecionado = null;
+    btnProximo.disabled = true;
+    resumo.textContent = "Nenhum serviço selecionado";
+
+    const mensagemCarregando = document.createElement("p");
+    mensagemCarregando.textContent = "Carregando serviços...";
+
+    lista.appendChild(mensagemCarregando);
 
     let servicos;
 
     try {
-        servicos = buscarServicos();
+        servicos = await buscarServicos();
+
     } catch (erro) {
         console.error("Erro ao carregar serviços:", erro);
 
+        lista.replaceChildren();
+
         const mensagem = document.createElement("p");
         mensagem.textContent =
-            "Não foi possível carregar os serviços. Verifique o cadastro no painel.";
+            "Não foi possível carregar os serviços. " +
+            "Tente atualizar a página.";
 
         lista.appendChild(mensagem);
-        btnProximo.disabled = true;
         return;
     }
+
+    lista.replaceChildren();
 
     if (servicos.length === 0) {
         const mensagem = document.createElement("p");
@@ -133,7 +167,6 @@ function renderizarServicos() {
             "Nenhum serviço disponível para agendamento.";
 
         lista.appendChild(mensagem);
-        btnProximo.disabled = true;
         return;
     }
 
@@ -191,24 +224,38 @@ function renderizarServicos() {
 
         lista.appendChild(cartao);
     });
+
+    console.log(
+        "Serviços disponíveis para agendamento:",
+        servicos.length
+    );
 }
 
 // ==========================================
 // 6. AVANÇAR PARA O CALENDÁRIO
 // ==========================================
 
-btnProximo.addEventListener("click", function() {
-    if (!servicoSelecionado) {
-        alert("Selecione um serviço primeiro!");
+btnProximo.addEventListener("click", async function() {
+    if (!servicoSelecionado || carregando) {
         return;
     }
 
-    try {
-        const servicosAtuais = buscarServicos();
+    carregando = true;
+    btnProximo.disabled = true;
 
-        const registroAtual = servicosAtuais.find(function(item) {
-            return String(item.id) === String(servicoSelecionado.id);
-        });
+    try {
+        // Consulta novamente o Supabase para
+        // verificar se o serviço continua ativo.
+        const { data: registroAtual, error } = await supabase
+            .from("servicos")
+            .select("id, nome, preco, duracao, ativo")
+            .eq("id", servicoSelecionado.id)
+            .eq("ativo", true)
+            .maybeSingle();
+
+        if (error) {
+            throw error;
+        }
 
         if (!registroAtual) {
             alert(
@@ -217,9 +264,8 @@ btnProximo.addEventListener("click", function() {
             );
 
             servicoSelecionado = null;
-            resumo.textContent = "Nenhum serviço selecionado";
-            btnProximo.disabled = true;
-            renderizarServicos();
+
+            await renderizarServicos();
             return;
         }
 
@@ -236,6 +282,8 @@ btnProximo.addEventListener("click", function() {
             icone: obterIcone(registroAtual.nome)
         };
 
+        // O localStorage continua sendo usado
+        // somente para guardar a seleção.
         localStorage.setItem(
             CHAVE_SELECIONADO,
             JSON.stringify(servicoAtualizado)
@@ -244,8 +292,22 @@ btnProximo.addEventListener("click", function() {
         window.location.href = "calendario.html";
 
     } catch (erro) {
-        console.error(erro);
-        alert("Não foi possível continuar. Tente novamente.");
+        console.error(
+            "Erro ao continuar agendamento:",
+            erro
+        );
+
+        alert(
+            "Não foi possível continuar. " +
+            "Verifique sua conexão e tente novamente."
+        );
+
+    } finally {
+        carregando = false;
+
+        if (servicoSelecionado) {
+            btnProximo.disabled = false;
+        }
     }
 });
 
