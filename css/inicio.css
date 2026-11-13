@@ -1,0 +1,657 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   PÁGINA INICIAL DO CLIENTE
+   DESIGN RESPONSIVO
+========================================== */
+
+/* ======================================
+   CONFIGURAÇÕES GERAIS
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #090909;
+    --fundo-topo: #050505;
+    --cartao: #17191c;
+
+    --dourado: #e5b63f;
+    --dourado-claro: #f3cf75;
+
+    --texto: #f7f5ef;
+    --texto-secundario: #b5b5b5;
+
+    --borda: #393939;
+    --borda-dourada: #493817;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow-x: hidden;
+}
+
+/* ======================================
+   CABEÇALHO
+====================================== */
+
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px 6%;
+
+    background: var(--fundo-topo);
+    border-bottom: 1px solid var(--borda-dourada);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    min-width: 0;
+
+    color: var(--dourado-claro);
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.marca img {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+/* ======================================
+   AVATAR DO CLIENTE
+====================================== */
+
+.topo .perfil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+    min-height: 42px;
+
+    padding: 0;
+    margin: 0;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    border: 1px solid #e3b341;
+
+    background-color: #e3b341;
+    color: #111111;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.topo .perfil:link,
+.topo .perfil:visited,
+.topo .perfil:hover,
+.topo .perfil:active {
+    color: #111111;
+    text-decoration: none;
+}
+
+.topo .perfil:hover {
+    background-color: #f3c64c;
+    transform: scale(1.05);
+}
+
+.topo .perfil:focus-visible {
+    outline: 2px solid #f3c64c;
+    outline-offset: 3px;
+}
+
+/* ======================================
+   CONTEÚDO PRINCIPAL
+====================================== */
+
+.conteudo {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 32px auto;
+
+    padding: 0 25px;
+}
+
+/* ======================================
+   BOAS-VINDAS
+====================================== */
+
+.boas-vindas p {
+    color: var(--dourado-claro);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+.boas-vindas h1 {
+    color: var(--dourado);
+
+    font-size: 34px;
+    line-height: 1.2;
+
+    margin-bottom: 7px;
+}
+
+.boas-vindas span {
+    display: block;
+
+    color: var(--texto-secundario);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ======================================
+   CARTÕES DE AÇÕES
+====================================== */
+
+.acoes {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin: 26px 0;
+}
+
+.acao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 145px;
+
+    padding: 20px;
+
+    color: #ffffff;
+    background: var(--cartao);
+
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+
+    text-decoration: none;
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.acao:hover {
+    border-color: #d9a72e;
+    transform: translateY(-3px);
+}
+
+.acao:focus-visible {
+    outline: 2px solid var(--dourado-claro);
+    outline-offset: 3px;
+}
+
+.acao.destaque {
+    background:
+        linear-gradient(
+            135deg,
+            #211b0e,
+            #17191c
+        );
+
+    border-color: #b88a26;
+}
+
+.icone {
+    color: var(--dourado-claro);
+
+    font-size: 27px;
+    line-height: 1.2;
+}
+
+.acao strong {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.acao small {
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ======================================
+   SEÇÃO DE AGENDAMENTOS
+====================================== */
+
+.secao-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+}
+
+.secao-titulo h2 {
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.secao-titulo a {
+    color: var(--dourado-claro);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.secao-titulo a:hover {
+    text-decoration: underline;
+}
+
+/* ======================================
+   CARTÕES DE AGENDAMENTO
+====================================== */
+
+.agendamento {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 15px;
+
+    background: var(--cartao);
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    margin-bottom: 10px;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #353535;
+    color: var(--dourado-claro);
+}
+
+.detalhes {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.detalhes strong {
+    font-size: 14px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.detalhes span {
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.status {
+    flex-shrink: 0;
+
+    background: #145c37;
+    color: #a5f0c4;
+
+    padding: 7px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+/* ======================================
+   MENU INFERIOR
+====================================== */
+
+.menu-inferior {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 90px;
+
+    padding: 18px;
+
+    background: #111111;
+
+    border-top: 1px solid var(--borda-dourada);
+}
+
+.menu-inferior a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    color: var(--texto-secundario);
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    transition: color 0.2s ease;
+}
+
+.menu-inferior a span {
+    font-size: 22px;
+}
+
+.menu-inferior a.ativo {
+    color: var(--dourado-claro);
+}
+
+.menu-inferior a:hover {
+    color: var(--dourado-claro);
+}
+
+.menu-inferior a:focus-visible {
+    outline: 2px solid var(--dourado-claro);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* ======================================
+   TABLETS
+====================================== */
+
+@media (max-width: 768px) {
+
+    .conteudo {
+        padding: 0 20px;
+    }
+
+    .boas-vindas h1 {
+        font-size: 31px;
+    }
+
+    .menu-inferior {
+        gap: 55px;
+    }
+}
+
+/* ======================================
+   CELULARES
+====================================== */
+
+@media (max-width: 600px) {
+
+    .topo {
+        padding: 10px 16px;
+    }
+
+    .marca {
+        gap: 8px;
+        font-size: 16px;
+    }
+
+    .marca img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .topo .perfil {
+        width: 40px;
+        height: 40px;
+
+        min-width: 40px;
+        min-height: 40px;
+
+        font-size: 13px;
+    }
+
+    .conteudo {
+        margin: 24px auto 0;
+
+        padding:
+            0
+            16px
+            calc(100px + env(safe-area-inset-bottom));
+    }
+
+    .boas-vindas p {
+        font-size: 11px;
+        margin-bottom: 7px;
+    }
+
+    .boas-vindas h1 {
+        font-size: 27px;
+        margin-bottom: 6px;
+    }
+
+    .boas-vindas span {
+        font-size: 13px;
+    }
+
+    /* CARTÕES MAIS COMPACTOS */
+
+    .acoes {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        margin: 22px 0;
+    }
+
+    .acao {
+        min-height: 112px;
+
+        padding: 17px;
+
+        gap: 8px;
+
+        border-radius: 12px;
+    }
+
+    .icone {
+        font-size: 25px;
+    }
+
+    .acao strong {
+        font-size: 15px;
+    }
+
+    .acao small {
+        font-size: 12px;
+    }
+
+    /* AGENDAMENTOS */
+
+    .secao-titulo {
+        margin-bottom: 12px;
+    }
+
+    .secao-titulo h2 {
+        font-size: 17px;
+    }
+
+    .agendamento {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .avatar {
+        width: 39px;
+        height: 39px;
+    }
+
+    .detalhes strong {
+        font-size: 13px;
+    }
+
+    .detalhes span {
+        font-size: 12px;
+    }
+
+    .status {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    /* MENU FIXO */
+
+    .menu-inferior {
+        position: fixed;
+
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+
+        justify-content: space-around;
+
+        gap: 0;
+
+        padding:
+            13px
+            10px
+            calc(13px + env(safe-area-inset-bottom));
+
+        z-index: 10;
+    }
+
+    .menu-inferior a {
+        flex: 1;
+        min-width: 0;
+
+        font-size: 11px;
+    }
+
+    .menu-inferior a span {
+        font-size: 21px;
+    }
+}
+
+/* ======================================
+   CELULARES PEQUENOS
+====================================== */
+
+@media (max-width: 360px) {
+
+    .marca {
+        font-size: 14px;
+    }
+
+    .marca img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .conteudo {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .boas-vindas h1 {
+        font-size: 25px;
+    }
+
+    .agendamento {
+        gap: 8px;
+        padding: 11px;
+    }
+
+    .status {
+        font-size: 9px;
+        padding: 5px 7px;
+    }
+}
+
+/* ======================================
+   ACESSIBILIDADE
+====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .acao,
+    .topo .perfil,
+    .menu-inferior a {
+        transition: none;
+    }
+
+    .acao:hover,
+    .topo .perfil:hover {
+        transform: none;
+    }
+}

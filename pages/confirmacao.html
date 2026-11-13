@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confirmar Agendamento | Oficina do Corte</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/confirmacao.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a href="calendario.html" class="voltar">
+            ← Voltar
+        </a>
+
+        <div class="marca">
+            <img src="../assets/logo.png" alt="Oficina do Corte">
+            <span>Oficina do Corte</span>
+        </div>
+    </header>
+
+    <main class="container-confirmacao">
+
+        <div class="etapa">
+            ETAPA 3 DE 3
+        </div>
+
+        <h1>Confirme seu agendamento</h1>
+
+        <p class="subtitulo">
+            Confira os dados antes de finalizar.
+        </p>
+
+        <section class="card-resumo">
+
+            <h2>Resumo do agendamento</h2>
+
+            <div class="informacao">
+                <span>Serviço</span>
+                <strong id="nomeServico">Carregando...</strong>
+            </div>
+
+            <div class="informacao">
+                <span>Valor</span>
+                <strong id="precoServico">Carregando...</strong>
+            </div>
+
+            <div class="informacao">
+                <span>Data</span>
+                <strong id="dataAgendamento">Carregando...</strong>
+            </div>
+
+            <div class="informacao">
+                <span>Horário</span>
+                <strong id="horarioAgendamento">Carregando...</strong>
+            </div>
+
+        </section>
+
+        <section class="card-cliente">
+
+            <h2>Seus dados</h2>
+
+            <label for="nomeCliente">Nome completo</label>
+            <input
+                type="text"
+                id="nomeCliente"
+                placeholder="Digite seu nome"
+            >
+
+            <label for="telefoneCliente">Telefone / WhatsApp</label>
+            <input
+                type="tel"
+                id="telefoneCliente"
+                placeholder="(84) 99999-9999"
+            >
+
+        </section>
+
+        <section class="aviso-falta">
+
+            <h3>Política de faltas</h3>
+
+            <p>
+                Em caso de não comparecimento, será devolvido
+                ao cliente 50% do valor pago pelo agendamento,
+                conforme a política estabelecida pela barbearia.
+            </p>
+
+        </section>
+
+        <button id="btnConfirmar" type="button">
+            Confirmar agendamento →
+        </button>
+
+    </main>
+
+    <script type="module" src="../js/confirmacao.js"></script>
+
+</body>
+</html>

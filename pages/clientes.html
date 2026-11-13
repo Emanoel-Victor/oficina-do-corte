@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-acesso">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clientes | Oficina do Corte</title>
+
+    <link id="estiloModulo" rel="stylesheet" href="../css/clientes.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/navegacao.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+
+    <script type="module" src="../js/proteger-admin.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="marca">
+            <img src="../assets/logo.png" alt="Oficina do Corte">
+            <h2>Oficina do Corte</h2>
+            <span>Painel Administrativo</span>
+        </div>
+
+        <nav class="menu">
+            <a href="dashboard.html">⌂ Dashboard</a>
+            <a href="agendamentos.html">▦ Agendamentos</a>
+
+            <a href="clientes.html" class="ativo" aria-current="page">
+                ♙ Clientes
+            </a>
+
+            <a href="fila.html">♧ Fila de Espera</a>
+            <a href="servicos.html">✂ Serviços</a>
+            <a href="financeiro.html">$ Financeiro</a>
+            <a href="relatorios.html">▥ Relatórios</a>
+            <a href="configuracoes.html">⚙ Configurações</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="inicio.html">← Voltar ao início</a>
+
+            <button type="button" id="btnSairAdmin" class="btn-sair">
+                ↪ Sair da conta
+            </button>
+        </div>
+    </aside>
+
+    <main class="conteudo">
+        <header class="cabecalho">
+            <div>
+                <p class="subtitulo">GESTÃO DE CLIENTES</p>
+                <h1>Clientes</h1>
+                <p>
+                    Consulte os clientes e seus históricos de atendimento.
+                </p>
+            </div>
+        </header>
+
+        <section class="indicadores">
+            <article class="indicador">
+                <span>Clientes cadastrados</span>
+                <strong id="totalClientes">0</strong>
+            </article>
+
+            <article class="indicador">
+                <span>Atendimentos concluídos</span>
+                <strong id="totalAtendimentos">0</strong>
+            </article>
+
+            <article class="indicador">
+                <span>Receita registrada</span>
+                <strong id="totalReceita">R$ 0,00</strong>
+            </article>
+        </section>
+
+        <section class="painel">
+            <div class="painel-topo">
+                <h2>Lista de clientes</h2>
+                <p>
+                    Clientes identificados a partir dos agendamentos
+                    registrados no Supabase.
+                </p>
+            </div>
+
+            <div class="filtros">
+                <input
+                    type="search"
+                    id="pesquisaClientes"
+                    placeholder="Pesquisar nome ou telefone..."
+                    aria-label="Pesquisar clientes"
+                >
+            </div>
+
+            <div class="tabela-rolagem">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Telefone</th>
+                            <th>Agendamentos</th>
+                            <th>Concluídos</th>
+                            <th>Total recebido</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaClientes">
+                        <tr>
+                            <td colspan="6">Carregando clientes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensagemVazia" class="mensagem-vazia" hidden>
+                Nenhum cliente encontrado.
+            </p>
+        </section>
+    </main>
+</div>
+
+<dialog id="modalHistorico" class="modal">
+    <div class="modal-conteudo">
+        <h2 id="tituloHistorico">Histórico do cliente</h2>
+        <p id="telefoneHistorico"></p>
+
+        <div id="listaHistorico"></div>
+
+        <button
+            type="button"
+            id="fecharHistorico"
+            class="botao-secundario"
+        >
+            Fechar
+        </button>
+    </div>
+</dialog>
+
+<script src="../js/clientes.js"></script>
+<script src="../js/navegacao.js"></script>
+
+</body>
+</html>

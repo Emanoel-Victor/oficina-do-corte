@@ -1,0 +1,588 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   MÓDULO CLIENTES
+   RESPONSIVO - DESKTOP E MOBILE
+========================================== */
+
+/* VARIÁVEIS */
+
+:root {
+    --fundo: #090909;
+    --painel: #191a1d;
+    --borda: #363636;
+    --dourado: #e8b83f;
+    --texto: #ffffff;
+    --secundario: #aaaaaa;
+}
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   ESTRUTURA PRINCIPAL
+========================================== */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 35px;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.cabecalho {
+    margin-bottom: 35px;
+}
+
+.subtitulo {
+    color: var(--dourado);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.cabecalho > div > p:last-child {
+    color: var(--secundario);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   INDICADORES
+========================================== */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.indicador {
+    min-width: 0;
+    padding: 22px;
+
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.indicador span {
+    display: block;
+    color: var(--secundario);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.indicador strong {
+    display: block;
+    margin-top: 15px;
+
+    color: var(--dourado);
+    font-size: 28px;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+.indicador:hover {
+    background: #202124;
+    border-color: #484848;
+}
+
+/* ==========================================
+   PAINEL
+========================================== */
+
+.painel {
+    min-width: 0;
+    max-width: 100%;
+
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    padding: 25px;
+}
+
+.painel-topo {
+    margin-bottom: 24px;
+}
+
+.painel-topo h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.painel-topo p {
+    color: var(--secundario);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   PESQUISA DE CLIENTES
+========================================== */
+
+.filtros {
+    margin-bottom: 24px;
+}
+
+#pesquisaClientes {
+    width: 100%;
+    max-width: 480px;
+    min-height: 44px;
+
+    padding: 13px 15px;
+
+    background: #252525;
+    color: #ffffff;
+
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    outline: none;
+}
+
+#pesquisaClientes::placeholder {
+    color: #999999;
+}
+
+#pesquisaClientes:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(232, 184, 63, 0.10);
+}
+
+/* ==========================================
+   TABELA DE CLIENTES
+========================================== */
+
+.tabela-rolagem {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #666666 #252525;
+}
+
+table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 16px 12px;
+
+    text-align: left;
+    vertical-align: middle;
+
+    border-bottom: 1px solid var(--borda);
+
+    font-size: 13px;
+}
+
+th {
+    color: var(--dourado);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    color: #e7e7e7;
+}
+
+tbody tr:hover {
+    background: #222326;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.botao-historico,
+.botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+    padding: 10px 13px;
+
+    background: #292929;
+    border: 1px solid #555555;
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+    font-size: 12px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.botao-historico:hover,
+.botao-secundario:hover {
+    background: #353535;
+    border-color: var(--dourado);
+    color: var(--dourado);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--dourado);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   MENSAGEM SEM CLIENTES
+========================================== */
+
+.mensagem-vazia {
+    padding: 25px;
+    text-align: center;
+    color: var(--secundario);
+}
+
+/* ==========================================
+   MODAL DE HISTÓRICO CENTRALIZADO
+========================================== */
+
+.modal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+    margin: 0;
+
+    width: min(650px, calc(100% - 30px));
+    max-width: 650px;
+
+    max-height: calc(100vh - 30px);
+    max-height: calc(100dvh - 30px);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+
+    padding: 28px;
+
+    background: #191a1d;
+    color: #ffffff;
+
+    border: 1px solid #353535;
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================
+   CONTEÚDO DO HISTÓRICO
+========================================== */
+
+.modal-conteudo {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.modal-conteudo h2 {
+    color: var(--dourado);
+    margin-bottom: 10px;
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+#telefoneHistorico {
+    color: var(--secundario);
+    margin-bottom: 20px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#listaHistorico {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+    margin-bottom: 22px;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+.item-historico {
+    min-width: 0;
+    padding: 15px;
+
+    background: #252525;
+    border: 1px solid #383838;
+    border-radius: 9px;
+}
+
+.item-historico strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.item-historico p {
+    color: #bbbbbb;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .indicadores {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .conteudo {
+        padding: 25px;
+    }
+
+    .indicador {
+        padding: 20px;
+    }
+
+    .indicador strong {
+        font-size: 25px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .conteudo {
+        width: 100%;
+        padding: 20px 15px 30px;
+    }
+
+    /* Cabeçalho */
+
+    .cabecalho {
+        margin-bottom: 25px;
+    }
+
+    .cabecalho h1 {
+        font-size: 24px;
+    }
+
+    .cabecalho > div > p:last-child {
+        font-size: 13px;
+    }
+
+    /* Indicadores */
+
+    .indicadores {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .indicador {
+        padding: 15px 12px;
+    }
+
+    .indicador span {
+        font-size: 12px;
+    }
+
+    .indicador strong {
+        margin-top: 12px;
+        font-size: clamp(19px, 5vw, 24px);
+    }
+
+    /* Painel */
+
+    .painel {
+        padding: 15px 12px;
+    }
+
+    .painel-topo {
+        margin-bottom: 20px;
+    }
+
+    .painel-topo h2 {
+        font-size: 18px;
+    }
+
+    /* Pesquisa */
+
+    .filtros {
+        margin-bottom: 18px;
+    }
+
+    #pesquisaClientes {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Tabela */
+
+    .tabela-rolagem {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 800px;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    /* Modal de histórico */
+
+    .modal {
+        width: calc(100% - 24px);
+        max-width: 650px;
+
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .modal-conteudo h2 {
+        font-size: 20px;
+    }
+
+    .item-historico {
+        padding: 13px;
+    }
+
+    .item-historico p {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .conteudo {
+        padding: 16px 12px 24px;
+    }
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .indicador {
+        padding: 16px;
+    }
+
+    .indicador strong {
+        font-size: 25px;
+    }
+
+    .painel {
+        padding: 13px 10px;
+    }
+
+    .modal {
+        width: calc(100% - 20px);
+        padding: 16px 12px;
+    }
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .indicador,
+    .botao-historico,
+    .botao-secundario {
+        transition: none;
+    }
+}

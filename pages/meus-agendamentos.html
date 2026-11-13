@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Meus Agendamentos | Oficina do Corte</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/meus-agendamentos.css"
+    >
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+
+<body>
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <header class="topo">
+
+        <div class="marca">
+
+            <img
+                src="../assets/logo.png"
+                alt="Logo Oficina do Corte"
+            >
+
+            <span>Oficina do Corte</span>
+
+        </div>
+
+        <a
+            href="perfil.html"
+            class="perfil"
+            id="botaoPerfil"
+            aria-label="Abrir meu perfil"
+        >
+            CL
+        </a>
+
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ====================================== -->
+
+    <main class="conteudo">
+
+        <section class="cabecalho-pagina">
+
+            <a
+                href="inicio.html"
+                class="voltar"
+            >
+                ← Voltar ao início
+            </a>
+
+            <p class="subtitulo">
+                ÁREA DO CLIENTE
+            </p>
+
+            <h1>Meus agendamentos</h1>
+
+            <p class="descricao">
+                Acompanhe seus próximos horários
+                e consulte seu histórico de atendimentos.
+            </p>
+
+        </section>
+
+        <!-- =================================
+             RESUMO
+        ================================== -->
+
+        <section
+            class="resumo-agendamentos"
+            aria-label="Resumo dos agendamentos"
+        >
+
+            <article class="resumo-card">
+
+                <span>Próximos agendamentos</span>
+
+                <strong id="totalProximos">
+                    0
+                </strong>
+
+            </article>
+
+            <article class="resumo-card">
+
+                <span>Atendimentos realizados</span>
+
+                <strong id="totalRealizados">
+                    0
+                </strong>
+
+            </article>
+
+        </section>
+
+        <!-- =================================
+             PRÓXIMOS AGENDAMENTOS
+        ================================== -->
+
+        <section
+            class="secao-agendamentos"
+            aria-labelledby="tituloProximos"
+        >
+
+            <div class="secao-topo">
+
+                <h2 id="tituloProximos">
+                    Próximos agendamentos
+                </h2>
+
+                <span class="indicador-secao">
+                    Confirmados
+                </span>
+
+            </div>
+
+            <div
+                id="listaProximos"
+                class="lista-agendamentos"
+                aria-live="polite"
+                aria-busy="true"
+            >
+
+                <p class="mensagem-lista">
+                    Carregando agendamentos...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             HISTÓRICO
+        ================================== -->
+
+        <section
+            class="secao-agendamentos"
+            aria-labelledby="tituloHistorico"
+        >
+
+            <div class="secao-topo">
+
+                <h2 id="tituloHistorico">
+                    Histórico de agendamentos
+                </h2>
+
+            </div>
+
+            <div
+                id="listaHistorico"
+                class="lista-agendamentos"
+                aria-live="polite"
+                aria-busy="true"
+            >
+
+                <p class="mensagem-lista">
+                    Carregando histórico...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             NOVO AGENDAMENTO
+        ================================== -->
+
+        <div class="area-novo-agendamento">
+
+            <a
+                href="agendar.html"
+                class="botao-agendar"
+                id="botaoNovoAgendamento"
+            >
+                + Agendar novo horário
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================
+         MENU INFERIOR
+    ====================================== -->
+
+    <nav
+        class="menu-inferior"
+        aria-label="Navegação do cliente"
+    >
+
+        <a
+            href="inicio.html"
+            id="menuInicio"
+        >
+
+            <span>⌂</span>
+
+            Início
+
+        </a>
+
+        <a
+            href="meus-agendamentos.html"
+            class="ativo"
+            aria-current="page"
+            id="menuAgendamentos"
+        >
+
+            <span>▦</span>
+
+            Agendamentos
+
+        </a>
+
+        <a
+            href="perfil.html"
+            id="menuPerfil"
+        >
+
+            <span>♙</span>
+
+            Perfil
+
+        </a>
+
+    </nav>
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script
+        type="module"
+        src="../js/meus-agendamentos.js"
+    ></script>
+
+</body>
+</html>

@@ -1,0 +1,557 @@
+
+/* =====================================
+   OFICINA DO CORTE
+   GERENCIAMENTO DE SERVIÇOS
+   RESPONSIVO - DESKTOP E MOBILE
+===================================== */
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #090909;
+    color: #ffffff;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 35px;
+}
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.cabecalho > div {
+    min-width: 0;
+}
+
+.subtitulo {
+    color: #e8b83f;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.cabecalho p:not(.subtitulo) {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   BOTÕES
+===================================== */
+
+.botao-dourado,
+.botao-secundario {
+    padding: 12px 17px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.botao-dourado {
+    background: #e8b83f;
+    color: #111111;
+}
+
+.botao-dourado:hover {
+    background: #f3c64c;
+}
+
+.botao-secundario {
+    background: #292929;
+    color: #ffffff;
+    border-color: #555555;
+}
+
+.botao-secundario:hover {
+    background: #353535;
+}
+
+/* =====================================
+   INDICADORES
+===================================== */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.indicador {
+    min-width: 0;
+    background: #191a1d;
+    border: 1px solid #363636;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.indicador span {
+    color: #bbbbbb;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.indicador strong {
+    display: block;
+    margin-top: 15px;
+    color: #e8b83f;
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   PAINEL
+===================================== */
+
+.painel {
+    min-width: 0;
+    max-width: 100%;
+    background: #17181a;
+    border: 1px solid #353535;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.painel-topo {
+    margin-bottom: 24px;
+}
+
+.painel-topo h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.painel-topo p {
+    color: #999999;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   FILTROS
+===================================== */
+
+.filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filtros input,
+.filtros select {
+    min-width: 0;
+    padding: 12px;
+    background: #252525;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    color: #ffffff;
+}
+
+#pesquisaServicos {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* =====================================
+   TABELA DE SERVIÇOS
+===================================== */
+
+.tabela-rolagem {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 16px 10px;
+    border-bottom: 1px solid #333333;
+    font-size: 13px;
+}
+
+th {
+    color: #e8b83f;
+}
+
+td {
+    color: #dddddd;
+}
+
+.mensagem-vazia {
+    text-align: center;
+    padding: 25px;
+    color: #aaaaaa;
+}
+
+/* =====================================
+   MODAL DE SERVIÇOS
+   CENTRALIZADO NA TELA
+===================================== */
+
+.modal {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    margin: 0;
+
+    width: min(460px, calc(100% - 30px));
+    max-width: 460px;
+
+    max-height: calc(100vh - 30px);
+    max-height: calc(100dvh - 30px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #191a1d;
+    color: #ffffff;
+
+    border: 1px solid #353535;
+    border-radius: 14px;
+
+    padding: 26px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Fundo escurecido */
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* Formulário */
+
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.modal h2 {
+    color: #e8b83f;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.modal label {
+    font-size: 13px;
+    color: #dddddd;
+}
+
+.modal input:not([type="checkbox"]) {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background: #252525;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    color: #ffffff;
+}
+
+.modal input:focus {
+    outline: none;
+    border-color: #e8b83f;
+}
+
+/* Checkbox */
+
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.campo-checkbox input {
+    flex-shrink: 0;
+}
+
+/* Botões do modal */
+
+.acoes-modal {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* =====================================
+   AÇÕES DA TABELA DE SERVIÇOS
+===================================== */
+
+.acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.acao {
+    background: #252525;
+    color: #f5f5f5;
+    border: 1px solid #555555;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.acao:hover {
+    border-color: #e8b83f;
+    color: #e8b83f;
+}
+
+/* =====================================
+   SITUAÇÃO DO SERVIÇO
+===================================== */
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-ativo {
+    background: #193c2b;
+    color: #79df9e;
+}
+
+.status-inativo {
+    background: #422323;
+    color: #f18d8d;
+}
+
+/* =====================================
+   RESPONSIVIDADE - TABLETS
+===================================== */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .conteudo {
+        padding: 25px;
+    }
+
+    .indicadores {
+        gap: 12px;
+    }
+
+    .indicador {
+        padding: 18px;
+    }
+
+    .indicador strong {
+        font-size: 24px;
+    }
+}
+
+/* =====================================
+   RESPONSIVIDADE - MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .conteudo {
+        padding: 20px 15px 30px;
+    }
+
+    /* Cabeçalho */
+
+    .cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .cabecalho h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .cabecalho p:not(.subtitulo) {
+        font-size: 13px;
+    }
+
+    /* Botão Novo serviço */
+
+    .cabecalho .botao-dourado {
+        max-width: 100%;
+    }
+
+    /* Indicadores */
+
+    .indicadores {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .indicador {
+        padding: 18px;
+    }
+
+    .indicador strong {
+        font-size: 25px;
+    }
+
+    /* Painel */
+
+    .painel {
+        padding: 15px;
+    }
+
+    .painel-topo h2 {
+        font-size: 18px;
+    }
+
+    /* Filtros */
+
+    .filtros {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .filtros input,
+    .filtros select,
+    #pesquisaServicos {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Tabela */
+
+    .tabela-rolagem {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    /* Modal centralizado */
+
+    .modal {
+        width: calc(100% - 30px);
+        max-width: 460px;
+
+        max-height: calc(100vh - 30px);
+        max-height: calc(100dvh - 30px);
+
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .modal h2 {
+        font-size: 20px;
+    }
+
+    .acoes-modal {
+        flex-wrap: wrap;
+    }
+}
+
+/* =====================================
+   CELULARES MUITO PEQUENOS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .conteudo {
+        padding: 16px 12px 25px;
+    }
+
+    .indicador {
+        padding: 15px;
+    }
+
+    .modal {
+        width: calc(100% - 20px);
+        padding: 16px;
+    }
+
+    .acoes-modal .botao-dourado,
+    .acoes-modal .botao-secundario {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* =====================================
+   ACESSIBILIDADE
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .botao-dourado,
+    .botao-secundario,
+    .acao {
+        transition: none;
+    }
+}

@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Perfil | Oficina do Corte</title>
+
+    <link rel="stylesheet" href="../css/perfil.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+    <header class="topo">
+        <a href="inicio.html" class="marca">
+            <img src="../assets/logo.png"
+                 alt="Logo Oficina do Corte">
+            <span>Oficina do Corte</span>
+        </a>
+
+        <div class="avatar" id="avatarTopo">CL</div>
+    </header>
+
+    <main class="conteudo">
+
+        <a href="inicio.html" class="voltar">
+            ← Voltar ao início
+        </a>
+
+        <section class="cabecalho">
+            <p class="etiqueta">ÁREA DO CLIENTE</p>
+            <h1>Meu perfil</h1>
+            <p>Gerencie suas informações pessoais.</p>
+        </section>
+
+        <section class="cartao perfil-resumo">
+            <div class="avatar avatar-grande"
+                 id="avatarPerfil">CL</div>
+
+            <div>
+                <h2 id="nomeExibicao">Carregando...</h2>
+                <p id="emailExibicao"></p>
+            </div>
+        </section>
+
+        <section class="cartao">
+            <h2>Dados pessoais</h2>
+            <p class="descricao">
+                Mantenha suas informações atualizadas.
+            </p>
+
+            <form id="formPerfil">
+
+                <label for="nome">
+                    Nome completo
+                </label>
+                <input
+                    type="text"
+                    id="nome"
+                    autocomplete="name"
+                    minlength="5"
+                    maxlength="120"
+                    required
+                >
+
+                <label for="telefone">
+                    Telefone com DDD
+                </label>
+                <input
+                    type="tel"
+                    id="telefone"
+                    autocomplete="tel"
+                    placeholder="(84) 99999-9999"
+                    required
+                >
+
+                <label for="email">
+                    E-mail da conta
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    readonly
+                >
+
+                <p class="aviso">
+                    O e-mail não pode ser alterado
+                    nesta tela.
+                </p>
+
+                <button type="submit"
+                        class="botao-principal"
+                        id="btnSalvar"
+                        disabled>
+                    Salvar alterações
+                </button>
+
+                <p id="mensagemPerfil"
+                   class="mensagem"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+        </section>
+
+        <section class="cartao">
+            <h2>Minha conta</h2>
+
+            <p class="descricao">
+                Encerre sua sessão neste dispositivo.
+            </p>
+
+            <button
+                type="button"
+                id="btnSair"
+                class="botao-sair">
+                Sair da conta
+            </button>
+        </section>
+
+    </main>
+
+    <nav class="menu-inferior"
+         aria-label="Navegação do cliente">
+
+        <a href="inicio.html">
+            <span>⌂</span>
+            Início
+        </a>
+
+        <a href="meus-agendamentos.html">
+            <span>▦</span>
+            Agendamentos
+        </a>
+
+        <a href="perfil.html"
+           class="ativo"
+           aria-current="page">
+            <span>♙</span>
+            Perfil
+        </a>
+
+    </nav>
+
+    <script type="module" src="../js/perfil.js"></script>
+
+</body>
+</html>

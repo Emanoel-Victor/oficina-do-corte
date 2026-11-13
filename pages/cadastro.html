@@ -1,0 +1,171 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cadastro | Oficina do Corte</title>
+
+    <link rel="stylesheet" href="../css/cadastro.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+
+<body>
+
+    <main class="cadastro-page">
+
+        <section class="brand-panel">
+
+            <img
+                src="../assets/logo.png"
+                alt="Logo Oficina do Corte"
+                class="brand-logo"
+            >
+
+            <p class="eyebrow">
+                SISTEMA DE AGENDAMENTO
+            </p>
+
+            <h1>
+                Seu estilo.
+                <br>
+                <span>Seu horário.</span>
+            </h1>
+
+            <p class="brand-description">
+                Crie sua conta e tenha seus
+                agendamentos sempre à mão.
+            </p>
+
+            <p class="brand-footer">
+                OFICINA DO CORTE • DESDE 2019
+            </p>
+
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-card">
+
+                <p class="eyebrow">
+                    SEJA BEM-VINDO
+                </p>
+
+                <h2>Crie sua conta</h2>
+
+                <p class="form-description">
+                    Cadastre-se para agendar seus
+                    horários na Oficina do Corte.
+                </p>
+
+                <form id="cadastroForm">
+
+                    <label for="nome">
+                        Nome completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome completo"
+                        autocomplete="name"
+                        minlength="5"
+                        maxlength="120"
+                        required
+                    >
+
+                    <label for="telefone">
+                        Telefone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telefone"
+                        name="telefone"
+                        placeholder="(84) 99999-9999"
+                        autocomplete="tel"
+                        inputmode="tel"
+                        required
+                    >
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Crie uma senha"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <label for="confirmarSenha">
+                        Confirmar senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmarSenha"
+                        name="confirmarSenha"
+                        placeholder="Digite a senha novamente"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="btnCadastrar"
+                    >
+                        Criar minha conta
+                    </button>
+
+                    <p
+                        id="feedbackCadastro"
+                        class="feedback"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+                <p class="login-link">
+                    Já tem uma conta?
+                    <a href="../index.html">
+                        Entrar
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/cadastro.js"></script>
+
+</body>
+</html>

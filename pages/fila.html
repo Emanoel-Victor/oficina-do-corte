@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-acesso">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fila de Espera | Oficina do Corte</title>
+
+    <!-- PROTEÇÃO ADMINISTRATIVA -->
+<style>
+    html.verificando-acesso body {
+        visibility: hidden;
+    }
+</style>
+
+<script
+    type="module"
+    src="../js/proteger-admin.js">
+</script>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/fila.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/navegacao.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="../assets/logo.png" alt="Oficina do Corte">
+            <h2>Oficina do Corte</h2>
+            <p>Painel Administrativo</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">⌂ Dashboard</a>
+            <a href="agendamentos.html">▦ Agendamentos</a>
+            <a href="clientes.html">♙ Clientes</a>
+            <a href="fila.html" class="ativo">♧ Fila de Espera</a>
+            <a href="servicos.html">✂ Serviços</a>
+            <a href="financeiro.html">$ Financeiro</a>
+            <a href="relatorios.html">▥ Relatórios</a>
+            <a href="configuracoes.html">⚙ Configurações</a>
+        </nav>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="fila-conteudo">
+
+        <header class="fila-cabecalho">
+            <div>
+                <span class="fila-etiqueta">
+                    GESTÃO DE ATENDIMENTOS
+                </span>
+
+                <h1>Fila de Espera</h1>
+
+                <p>
+                    Organize os atendimentos presenciais
+                    da barbearia.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="btnNovoCliente"
+                class="botao-dourado"
+            >
+                + Adicionar cliente
+            </button>
+        </header>
+
+        <!-- INDICADORES -->
+        <section class="fila-indicadores">
+
+            <div class="fila-card">
+                <span>Total na fila</span>
+                <strong id="totalFila">0</strong>
+            </div>
+
+            <div class="fila-card">
+                <span>Aguardando</span>
+                <strong id="totalAguardando">0</strong>
+            </div>
+
+            <div class="fila-card">
+                <span>Em atendimento</span>
+                <strong id="totalAtendimento">0</strong>
+            </div>
+
+            <div class="fila-card">
+                <span>Finalizados hoje</span>
+                <strong id="totalFinalizados">0</strong>
+            </div>
+
+        </section>
+
+        <!-- FILA ATIVA -->
+        <section class="fila-painel">
+
+            <div class="fila-painel-topo">
+                <div>
+                    <h2>Clientes na fila</h2>
+                    <p>
+                        Atendimentos organizados por
+                        ordem de chegada.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="btnChamarProximo"
+                    class="botao-dourado"
+                >
+                    Chamar próximo
+                </button>
+            </div>
+
+            <div class="fila-tabela-container">
+                <table class="fila-tabela">
+                    <thead>
+                        <tr>
+                            <th>POSIÇÃO</th>
+                            <th>CLIENTE</th>
+                            <th>SERVIÇO</th>
+                            <th>CHEGADA</th>
+                            <th>STATUS</th>
+                            <th>AÇÕES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="corpoFila"></tbody>
+                </table>
+            </div>
+
+            <p id="filaVazia" class="fila-vazia" hidden>
+                Nenhum cliente na fila no momento.
+            </p>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section class="fila-painel historico-painel">
+
+            <div class="fila-painel-topo">
+                <div>
+                    <span class="fila-etiqueta">
+                        REGISTROS DE ATENDIMENTO
+                    </span>
+
+                    <h2>Histórico da Fila</h2>
+
+                    <p>
+                        Consulte atendimentos, desistências
+                        e pagamentos.
+                    </p>
+                </div>
+
+                <strong
+                    id="totalHistorico"
+                    class="historico-contador"
+                >
+                    0 registros
+                </strong>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="historico-filtros">
+
+                <input
+                    type="search"
+                    id="pesquisaHistorico"
+                    placeholder="Buscar cliente ou serviço..."
+                    aria-label="Pesquisar histórico"
+                >
+
+                <select
+                    id="filtroHistorico"
+                    aria-label="Filtrar por status"
+                >
+                    <option value="Todos">Todos os status</option>
+                    <option value="Aguardando">Aguardando</option>
+                    <option value="Em atendimento">Em atendimento</option>
+                    <option value="Finalizado">Finalizados</option>
+                    <option value="Desistiu">Desistentes</option>
+                </select>
+
+            </div>
+
+            <!-- TABELA DO HISTÓRICO -->
+            <div class="fila-tabela-container">
+                <table class="fila-tabela">
+                    <thead>
+                        <tr>
+                            <th>CLIENTE</th>
+                            <th>SERVIÇO</th>
+                            <th>CHEGADA</th>
+                            <th>INÍCIO</th>
+                            <th>SAÍDA</th>
+                            <th>STATUS</th>
+                            <th>PAGAMENTO</th>
+                            <th>AÇÕES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="corpoHistorico"></tbody>
+                </table>
+            </div>
+
+            <p
+                id="historicoVazio"
+                class="fila-vazia"
+                hidden
+            >
+                Nenhum registro encontrado.
+            </p>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- MODAL: ADICIONAR CLIENTE -->
+<div id="modalCliente" class="fila-modal" hidden>
+
+    <div class="fila-modal-conteudo">
+
+        <div class="fila-modal-topo">
+            <h2>Adicionar cliente</h2>
+
+            <button
+                type="button"
+                id="btnFecharModal"
+                class="fila-fechar"
+                aria-label="Fechar"
+            >
+                ×
+            </button>
+        </div>
+
+        <form id="formCliente">
+
+            <label for="filaNome">Nome do cliente</label>
+
+            <input
+                type="text"
+                id="filaNome"
+                placeholder="Nome completo"
+                minlength="2"
+                required
+            >
+
+            <label for="filaServico">Serviço</label>
+
+            <select id="filaServico" required>
+                <option value="">Selecione um serviço</option>
+            </select>
+
+            <div class="fila-modal-acoes">
+
+                <button
+                    type="button"
+                    id="btnCancelarModal"
+                    class="botao-secundario"
+                >
+                    Cancelar
+                </button>
+
+                <button type="submit" class="botao-dourado">
+                    Adicionar à fila
+                </button>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: FINALIZAR ATENDIMENTO -->
+<div id="modalPagamento" class="fila-modal" hidden>
+
+    <div class="fila-modal-conteudo">
+
+        <div class="fila-modal-topo">
+            <h2>Finalizar atendimento</h2>
+
+            <button
+                type="button"
+                id="btnFecharPagamento"
+                class="fila-fechar"
+                aria-label="Fechar pagamento"
+            >
+                ×
+            </button>
+        </div>
+
+        <form id="formPagamento">
+
+            <p id="pagamentoCliente"></p>
+            <p id="pagamentoServico"></p>
+
+            <div class="pagamento-valor">
+                <span>Valor do serviço</span>
+                <strong id="pagamentoValor">R$ 0,00</strong>
+            </div>
+
+            <label for="pagamentoSituacao">
+                Situação do pagamento
+            </label>
+
+            <select id="pagamentoSituacao" required>
+                <option value="Pago">Pagamento recebido</option>
+                <option value="Pendente">Pagamento pendente</option>
+            </select>
+
+            <div id="grupoFormaPagamento">
+
+                <label for="pagamentoForma">
+                    Forma de pagamento
+                </label>
+
+                <select id="pagamentoForma">
+                    <option value="">Selecione</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão">Cartão</option>
+                </select>
+
+            </div>
+
+            <div class="fila-modal-acoes">
+
+                <button
+                    type="button"
+                    id="btnCancelarPagamento"
+                    class="botao-secundario"
+                >
+                    Voltar
+                </button>
+
+                <button type="submit" class="botao-dourado">
+                    Confirmar finalização
+                </button>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: RECEBER PAGAMENTO PENDENTE -->
+<div id="modalRecebimento" class="fila-modal" hidden>
+
+    <div class="fila-modal-conteudo">
+
+        <div class="fila-modal-topo">
+            <h2>Receber pagamento</h2>
+
+            <button
+                type="button"
+                id="btnFecharRecebimento"
+                class="fila-fechar"
+                aria-label="Fechar recebimento"
+            >
+                ×
+            </button>
+        </div>
+
+        <form id="formRecebimento">
+
+            <p id="recebimentoCliente"></p>
+            <p id="recebimentoServico"></p>
+
+            <div class="pagamento-valor">
+                <span>Valor a receber</span>
+
+                <strong id="recebimentoValor">
+                    R$ 0,00
+                </strong>
+            </div>
+
+            <label for="recebimentoForma">
+                Forma de pagamento
+            </label>
+
+            <select id="recebimentoForma" required>
+                <option value="">Selecione</option>
+                <option value="Pix">Pix</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartão">Cartão</option>
+            </select>
+
+            <div class="fila-modal-acoes">
+
+                <button
+                    type="button"
+                    id="btnCancelarRecebimento"
+                    class="botao-secundario"
+                >
+                    Cancelar
+                </button>
+
+                <button type="submit" class="botao-dourado">
+                    Confirmar recebimento
+                </button>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/fila.js"></script>
+<script src="../js/navegacao.js"></script>
+
+</body>
+</html>

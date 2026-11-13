@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-acesso">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financeiro | Oficina do Corte</title>
+
+    <style>
+        html.verificando-acesso body {
+            visibility: hidden;
+        }
+    </style>
+
+    <script type="module" src="../js/proteger-admin.js"></script>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link id="estiloModulo" rel="stylesheet" href="../css/financeiro.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/navegacao.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="../assets/logo.png" alt="Oficina do Corte">
+            <h2>Oficina do Corte</h2>
+            <p>Painel Administrativo</p>
+        </div>
+
+        <nav class="menu">
+            <a href="dashboard.html">⌂ Dashboard</a>
+            <a href="agendamentos.html">▦ Agendamentos</a>
+            <a href="clientes.html">♙ Clientes</a>
+            <a href="fila.html">♧ Fila de Espera</a>
+            <a href="servicos.html">✂ Serviços</a>
+            <a href="financeiro.html" class="ativo" aria-current="page">$ Financeiro</a>
+            <a href="relatorios.html">▥ Relatórios</a>
+            <a href="configuracoes.html">⚙ Configurações</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="inicio.html">← Voltar ao início</a>
+            <button type="button" id="btnSairAdmin" class="btn-sair">
+                ↪ Sair da conta
+            </button>
+        </div>
+    </aside>
+
+    <main class="financeiro-conteudo">
+        <header class="financeiro-cabecalho">
+            <div>
+                <span class="financeiro-etiqueta">
+                    CONTROLE DE RECEBIMENTOS
+                </span>
+                <h1>Financeiro</h1>
+                <p>Acompanhe pagamentos recebidos e valores pendentes.</p>
+            </div>
+
+            <button id="btnAtualizar" type="button" class="financeiro-botao">
+                ↻ Atualizar dados
+            </button>
+        </header>
+
+        <section class="financeiro-cards">
+            <article class="financeiro-card">
+                <span>Recebido hoje</span>
+                <strong id="recebidoHoje">R$ 0,00</strong>
+                <small>Pagamentos registrados hoje</small>
+            </article>
+
+            <article class="financeiro-card">
+                <span>Recebido no mês</span>
+                <strong id="recebidoMes">R$ 0,00</strong>
+                <small>Mês atual</small>
+            </article>
+
+            <article class="financeiro-card">
+                <span>Total recebido</span>
+                <strong id="totalRecebido">R$ 0,00</strong>
+                <small>Todos os períodos</small>
+            </article>
+
+            <article class="financeiro-card">
+                <span>Valores pendentes</span>
+                <strong id="totalPendente">R$ 0,00</strong>
+                <small id="quantidadePendentes">0 pagamentos pendentes</small>
+            </article>
+        </section>
+
+        <section class="financeiro-painel">
+            <div class="financeiro-painel-topo">
+                <div>
+                    <h2>Formas de pagamento</h2>
+                    <p>Distribuição dos valores recebidos.</p>
+                </div>
+            </div>
+
+            <div class="financeiro-metodos">
+                <div class="financeiro-metodo">
+                    <span>Pix</span>
+                    <strong id="totalPix">R$ 0,00</strong>
+                </div>
+
+                <div class="financeiro-metodo">
+                    <span>Dinheiro</span>
+                    <strong id="totalDinheiro">R$ 0,00</strong>
+                </div>
+
+                <div class="financeiro-metodo">
+                    <span>Cartão</span>
+                    <strong id="totalCartao">R$ 0,00</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="financeiro-painel">
+            <div class="financeiro-painel-topo">
+                <div>
+                    <h2>Histórico financeiro</h2>
+                    <p>Consulte os recebimentos por data e forma de pagamento.</p>
+                </div>
+
+                <strong id="totalRegistros" class="financeiro-contador">
+                    0 registros
+                </strong>
+            </div>
+
+            <div class="financeiro-filtros">
+                <input
+                    type="search"
+                    id="pesquisaFinanceiro"
+                    placeholder="Buscar cliente ou serviço..."
+                >
+
+                <select id="filtroPeriodo">
+                    <option value="todos">Todos os períodos</option>
+                    <option value="hoje">Hoje</option>
+                    <option value="mes">Este mês</option>
+                    <option value="personalizado">
+                        Período personalizado
+                    </option>
+                </select>
+
+                <select id="filtroForma">
+                    <option value="todas">Todas as formas</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão">Cartão</option>
+                </select>
+            </div>
+
+            <div id="periodoPersonalizado" class="financeiro-datas" hidden>
+                <label>
+                    De
+                    <input type="date" id="dataInicio">
+                </label>
+
+                <label>
+                    Até
+                    <input type="date" id="dataFim">
+                </label>
+            </div>
+
+            <div class="financeiro-tabela-container">
+                <table class="financeiro-tabela">
+                    <thead>
+                        <tr>
+                            <th>DATA DO RECEBIMENTO</th>
+                            <th>CLIENTE</th>
+                            <th>SERVIÇO</th>
+                            <th>ORIGEM</th>
+                            <th>FORMA</th>
+                            <th>VALOR</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoFinanceiro"></tbody>
+                </table>
+            </div>
+
+            <p id="financeiroVazio" class="financeiro-vazio" hidden>
+                Nenhum pagamento encontrado.
+            </p>
+
+            <div class="financeiro-rodape">
+                <span>Total do filtro</span>
+                <strong id="totalFiltrado">R$ 0,00</strong>
+            </div>
+        </section>
+
+        <p id="financeiroAviso" class="financeiro-aviso">
+            O faturamento considera apenas pagamentos registrados como recebidos.
+        </p>
+    </main>
+</div>
+
+<script type="module" src="../js/financeiro.js"></script>
+<script src="../js/navegacao.js"></script>
+</body>
+</html>

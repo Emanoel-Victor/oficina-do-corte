@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-acesso">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Agendamentos | Oficina do Corte</title>
+
+  <link
+    id="estiloModulo"
+    rel="stylesheet"
+    href="../css/agendamentos.css"
+  >
+
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/navegacao.css">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <script
+    type="module"
+    src="../js/proteger-admin.js"
+  ></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- MENU LATERAL -->
+
+  <aside class="sidebar">
+
+    <div class="marca">
+      <img
+        src="../assets/logo.png"
+        alt="Oficina do Corte"
+      >
+
+      <h2>Oficina do Corte</h2>
+      <span>Painel Administrativo</span>
+    </div>
+
+    <nav class="menu">
+
+      <a href="dashboard.html">
+        ⌂ Dashboard
+      </a>
+
+      <a
+        href="agendamentos.html"
+        class="ativo"
+        aria-current="page"
+      >
+        ▦ Agendamentos
+      </a>
+
+      <a href="clientes.html">
+        ♙ Clientes
+      </a>
+
+      <a href="fila.html">
+        ♧ Fila de Espera
+      </a>
+
+      <a href="servicos.html">
+        ✂ Serviços
+      </a>
+
+      <a href="financeiro.html">
+        $ Financeiro
+      </a>
+
+      <a href="relatorios.html">
+        ▥ Relatórios
+      </a>
+
+      <a href="configuracoes.html">
+        ⚙ Configurações
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+      <a href="inicio.html">
+        ← Voltar ao início
+      </a>
+
+      <button
+        type="button"
+        id="btnSairAdmin"
+        class="btn-sair"
+      >
+        ↪ Sair da conta
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+
+  <main class="conteudo">
+
+    <header class="cabecalho">
+
+      <div>
+
+        <p class="subtitulo">
+          GESTÃO DE ATENDIMENTOS
+        </p>
+
+        <h1>Agendamentos</h1>
+
+        <p>
+          Gerencie os atendimentos e pagamentos
+          da barbearia.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        id="abrirNovoAgendamento"
+        class="botao-dourado"
+      >
+        + Novo agendamento
+      </button>
+
+    </header>
+
+    <!-- INDICADORES -->
+
+    <section class="indicadores">
+
+      <article class="indicador">
+        <span>Total de agendamentos</span>
+
+        <strong id="totalAgendamentos">
+          0
+        </strong>
+      </article>
+
+      <article class="indicador">
+        <span>Confirmados</span>
+
+        <strong id="totalConfirmados">
+          0
+        </strong>
+      </article>
+
+      <article class="indicador">
+        <span>Concluídos</span>
+
+        <strong id="totalConcluidos">
+          0
+        </strong>
+      </article>
+
+      <article class="indicador">
+        <span>Receita recebida</span>
+
+        <strong id="totalRecebido">
+          R$ 0,00
+        </strong>
+      </article>
+
+    </section>
+
+    <!-- PAINEL DE AGENDAMENTOS -->
+
+    <section class="painel">
+
+      <div class="filtros">
+
+        <input
+          type="search"
+          id="pesquisa"
+          placeholder="Pesquisar cliente, telefone ou serviço..."
+          aria-label="Pesquisar agendamentos"
+        >
+
+        <select
+          id="filtroStatus"
+          aria-label="Filtrar por status"
+        >
+
+          <option value="Todos">
+            Todos os status
+          </option>
+
+          <option value="Confirmado">
+            Confirmados
+          </option>
+
+          <option value="Concluído">
+            Concluídos
+          </option>
+
+          <option value="Cancelado">
+            Cancelados
+          </option>
+
+          <option value="Não compareceu">
+            Não compareceram
+          </option>
+
+        </select>
+
+        <input
+          type="date"
+          id="filtroData"
+          aria-label="Filtrar por data"
+        >
+
+        <button
+          type="button"
+          id="limparFiltros"
+          class="botao-secundario"
+        >
+          Limpar filtros
+        </button>
+
+      </div>
+
+      <!-- TABELA -->
+
+      <div class="tabela-rolagem">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Serviço</th>
+              <th>Data</th>
+              <th>Horário</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Pagamento</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+
+          <tbody id="tabelaAgendamentos">
+
+            <tr>
+              <td colspan="8">
+                Carregando agendamentos...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p
+        id="mensagemVazia"
+        class="mensagem-vazia"
+        hidden
+      >
+        Nenhum agendamento encontrado.
+      </p>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- ==========================================
+     MODAL: NOVO AGENDAMENTO
+========================================== -->
+
+<dialog
+  id="modalNovoAgendamento"
+  class="modal modal-novo-agendamento"
+  aria-labelledby="tituloNovoAgendamento"
+>
+
+  <form id="formNovoAgendamento">
+
+    <h2 id="tituloNovoAgendamento">
+      Novo agendamento
+    </h2>
+
+    <p>
+      Cadastre um atendimento diretamente
+      pelo painel administrativo.
+    </p>
+
+    <div class="campos-agendamento">
+
+      <!-- CLIENTE -->
+
+      <div class="campo-agendamento">
+
+        <label for="novoCliente">
+          Nome completo do cliente
+        </label>
+
+        <input
+          type="text"
+          id="novoCliente"
+          name="cliente"
+          placeholder="Digite o nome do cliente"
+          minlength="5"
+          maxlength="120"
+          autocomplete="name"
+          required
+        >
+
+      </div>
+
+      <!-- TELEFONE -->
+
+      <div class="campo-agendamento">
+
+        <label for="novoTelefone">
+          Telefone do cliente
+        </label>
+
+        <input
+          type="tel"
+          id="novoTelefone"
+          name="telefone"
+          placeholder="(84) 99999-9999"
+          inputmode="tel"
+          autocomplete="tel"
+          required
+        >
+
+      </div>
+
+      <!-- SERVIÇO -->
+
+      <div class="campo-agendamento">
+
+        <label for="novoServico">
+          Serviço
+        </label>
+
+        <select
+          id="novoServico"
+          name="servico"
+          required
+        >
+          <option value="">
+            Carregando serviços...
+          </option>
+        </select>
+
+      </div>
+
+      <!-- DATA -->
+
+      <div class="campo-agendamento">
+
+        <label for="novaData">
+          Data do atendimento
+        </label>
+
+        <input
+          type="date"
+          id="novaData"
+          name="data"
+          required
+        >
+
+      </div>
+
+      <!-- SELEÇÃO INTELIGENTE DE HORÁRIOS -->
+
+      <div class="campo-agendamento">
+
+        <label for="horarioDisponivel">
+          Horários disponíveis
+        </label>
+
+        <select
+          id="horarioDisponivel"
+          name="horarioDisponivel"
+          disabled
+        >
+          <option value="">
+            Selecione um serviço e uma data
+          </option>
+        </select>
+
+        <label for="novoHorario">
+          Horário selecionado
+        </label>
+
+        <input
+          type="time"
+          id="novoHorario"
+          name="horario"
+          step="60"
+          required
+          readonly
+        >
+
+        <p
+          id="mensagemDisponibilidade"
+          class="mensagem-disponibilidade"
+          aria-live="polite"
+        >
+          Escolha o serviço e a data para
+          consultar os horários.
+        </p>
+
+        <div class="horario-personalizado">
+
+          <label for="usarHorarioPersonalizado">
+
+            <input
+              type="checkbox"
+              id="usarHorarioPersonalizado"
+            >
+
+            Informar horário personalizado
+
+          </label>
+
+        </div>
+
+      </div>
+
+      <!-- RESUMO DO SERVIÇO -->
+
+      <div class="campo-agendamento">
+
+        <label>
+          Resumo do serviço
+        </label>
+
+        <p
+          id="resumoNovoServico"
+          class="resumo-novo-servico"
+          aria-live="polite"
+        >
+          Selecione um serviço para visualizar
+          o valor e a duração.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- AUTORIZAÇÃO DE EXCEÇÃO -->
+
+    <div class="opcao-excecao">
+
+      <label for="autorizarExcecao">
+
+        <input
+          type="checkbox"
+          id="autorizarExcecao"
+          name="autorizarExcecao"
+        >
+
+        Autorizar agendamento fora das regras
+        normais de funcionamento
+
+      </label>
+
+      <p>
+        Uso exclusivo do proprietário.
+        Esta autorização permite agendamentos
+        especiais, mas não permite conflitos
+        com outros atendimentos.
+      </p>
+
+    </div>
+
+    <p
+      id="mensagemNovoAgendamento"
+      class="mensagem-novo-agendamento"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></p>
+
+    <div class="acoes-modal">
+
+      <button
+        type="button"
+        id="fecharNovoAgendamento"
+        class="botao-secundario"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="submit"
+        id="salvarNovoAgendamento"
+        class="botao-dourado"
+      >
+        Confirmar agendamento
+      </button>
+
+    </div>
+
+  </form>
+
+</dialog>
+
+
+<!-- ==========================================
+     NOVO MODAL: REMARCAR AGENDAMENTO
+========================================== -->
+
+<dialog
+  id="modalRemarcarAgendamento"
+  class="modal modal-novo-agendamento modal-remarcacao"
+  aria-labelledby="tituloRemarcarAgendamento"
+>
+
+  <form id="formRemarcarAgendamento">
+
+    <h2 id="tituloRemarcarAgendamento">
+      Remarcar agendamento
+    </h2>
+
+    <p>
+      Altere a data e o horário do atendimento.
+      O serviço, o valor e a duração serão mantidos.
+    </p>
+
+    <!-- IDENTIFICADOR DO AGENDAMENTO -->
+
+    <input
+      type="hidden"
+      id="remarcarId"
+      name="agendamentoId"
+    >
+
+    <div class="campos-agendamento">
+
+      <!-- CLIENTE -->
+
+      <div class="campo-agendamento">
+
+        <label for="remarcarCliente">
+          Cliente
+        </label>
+
+        <input
+          type="text"
+          id="remarcarCliente"
+          readonly
+        >
+
+      </div>
+
+      <!-- SERVIÇO -->
+
+      <div class="campo-agendamento">
+
+        <label for="remarcarServico">
+          Serviço
+        </label>
+
+        <input
+          type="text"
+          id="remarcarServico"
+          readonly
+        >
+
+      </div>
+
+      <!-- VALOR -->
+
+      <div class="campo-agendamento">
+
+        <label for="remarcarPreco">
+          Valor do serviço
+        </label>
+
+        <input
+          type="text"
+          id="remarcarPreco"
+          readonly
+        >
+
+      </div>
+
+      <!-- DURAÇÃO -->
+
+      <div class="campo-agendamento">
+
+        <label for="remarcarDuracao">
+          Duração do serviço
+        </label>
+
+        <input
+          type="text"
+          id="remarcarDuracao"
+          readonly
+        >
+
+      </div>
+
+      <!-- DATA ATUAL -->
+
+      <div class="campo-agendamento">
+
+        <label for="remarcarDataAtual">
+          Data atual
+        </label>
+
+        <input
+          type="text"
+          id="remarcarDataAtual"
+          readonly
+        >
+
+      </div>
+
+      <!-- HORÁRIO ATUAL -->
+
+      <div class="campo-agendamento">
+
+        <label for="remarcarHorarioAtual">
+          Horário atual
+        </label>
+
+        <input
+          type="text"
+          id="remarcarHorarioAtual"
+          readonly
+        >
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <h3>
+      Escolha a nova data e horário
+    </h3>
+
+    <div class="campos-agendamento">
+
+      <!-- NOVA DATA -->
+
+      <div class="campo-agendamento">
+
+        <label for="remarcarNovaData">
+          Nova data
+        </label>
+
+        <input
+          type="date"
+          id="remarcarNovaData"
+          name="novaData"
+          required
+        >
+
+      </div>
+
+      <!-- HORÁRIOS DISPONÍVEIS -->
+
+      <div class="campo-agendamento">
+
+        <label for="remarcarHorarioDisponivel">
+          Horários disponíveis
+        </label>
+
+        <select
+          id="remarcarHorarioDisponivel"
+          name="novoHorario"
+          required
+          disabled
+        >
+          <option value="">
+            Selecione uma nova data
+          </option>
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- INFORMAÇÃO DE DISPONIBILIDADE -->
+
+    <p
+      id="mensagemDisponibilidadeRemarcacao"
+      class="mensagem-disponibilidade"
+      aria-live="polite"
+    >
+      Selecione uma data para consultar
+      os horários disponíveis.
+    </p>
+
+    <!-- RESUMO -->
+
+    <div class="campo-agendamento">
+
+      <label>
+        Resumo da remarcação
+      </label>
+
+      <p
+        id="resumoRemarcacao"
+        class="resumo-novo-servico"
+        aria-live="polite"
+      >
+        Escolha uma nova data e um novo horário
+        para visualizar a alteração.
+      </p>
+
+    </div>
+
+    <!-- MENSAGENS -->
+
+    <p
+      id="mensagemRemarcacao"
+      class="mensagem-novo-agendamento"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></p>
+
+    <!-- BOTÕES -->
+
+    <div class="acoes-modal">
+
+      <button
+        type="button"
+        id="fecharRemarcacao"
+        class="botao-secundario"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="submit"
+        id="salvarRemarcacao"
+        class="botao-dourado"
+      >
+        Confirmar remarcação
+      </button>
+
+    </div>
+
+  </form>
+
+</dialog>
+
+
+<!-- ==========================================
+     MODAL: CONCLUIR ATENDIMENTO
+========================================== -->
+
+<dialog
+  id="modalAtendimento"
+  class="modal"
+>
+
+  <form id="formAtendimento">
+
+    <h2>
+      Concluir atendimento
+    </h2>
+
+    <p id="resumoAtendimento"></p>
+
+    <label for="situacaoPagamento">
+      Situação do pagamento
+    </label>
+
+    <select
+      id="situacaoPagamento"
+      required
+    >
+
+      <option value="Recebido">
+        Pagamento recebido
+      </option>
+
+      <option value="Pendente">
+        Pagamento pendente
+      </option>
+
+    </select>
+
+    <div id="grupoFormaPagamento">
+
+      <label for="formaPagamento">
+        Forma de pagamento
+      </label>
+
+      <select id="formaPagamento">
+
+        <option value="PIX">
+          PIX
+        </option>
+
+        <option value="Dinheiro">
+          Dinheiro
+        </option>
+
+        <option value="Cartão de débito">
+          Cartão de débito
+        </option>
+
+        <option value="Cartão de crédito">
+          Cartão de crédito
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="acoes-modal">
+
+      <button
+        type="button"
+        id="fecharModal"
+        class="botao-secundario"
+      >
+        Voltar
+      </button>
+
+      <button
+        type="submit"
+        class="botao-dourado"
+      >
+        Confirmar conclusão
+      </button>
+
+    </div>
+
+  </form>
+
+</dialog>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="../js/agendamentos.js"></script>
+<script src="../js/navegacao.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+
+/* =================================
+   OFICINA DO CORTE
+   TELA DE CONFIRMAÇÃO
+================================= */
+
+.container-confirmacao {
+    width: 100%;
+    max-width: 720px;
+    margin: 45px auto;
+    padding: 20px;
+    color: #ffffff;
+}
+
+.etapa {
+    color: #e8b83f;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.container-confirmacao h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #bdbdbd;
+    margin-bottom: 30px;
+}
+
+/* Cartões */
+
+.card-resumo,
+.card-cliente {
+    background: #18191b;
+    border: 1px solid #393939;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.card-resumo h2,
+.card-cliente h2 {
+    font-size: 19px;
+    margin-bottom: 22px;
+    color: #e8b83f;
+}
+
+.informacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #303030;
+}
+
+.informacao:last-child {
+    border-bottom: none;
+}
+
+.informacao span {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.informacao strong {
+    color: #ffffff;
+    text-align: right;
+}
+
+/* Dados do cliente */
+
+.card-cliente label {
+    display: block;
+    margin: 17px 0 8px;
+    font-size: 14px;
+}
+
+.card-cliente input {
+    width: 100%;
+    padding: 14px;
+    background: #0c0c0c;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+.card-cliente input:focus {
+    border-color: #e8b83f;
+}
+
+/* Aviso de faltas */
+
+.aviso-falta {
+    background: #241d0e;
+    border: 1px solid #70551b;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.aviso-falta h3 {
+    color: #e8b83f;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.aviso-falta p {
+    color: #dddddd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Botão */
+
+#btnConfirmar {
+    width: 100%;
+    padding: 17px;
+    background: #e8b83f;
+    border: none;
+    border-radius: 9px;
+    color: #111111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnConfirmar:hover {
+    background: #f5cc62;
+    transform: translateY(-2px);
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .container-confirmacao {
+        margin: 20px auto;
+        padding: 16px;
+    }
+
+    .container-confirmacao h1 {
+        font-size: 23px;
+    }
+
+    .card-resumo,
+    .card-cliente {
+        padding: 18px;
+    }
+
+    .informacao {
+        align-items: flex-start;
+    }
+}
+
+/* ===================================
+   AJUSTES VISUAIS - CONFIRMAÇÃO
+=================================== */
+
+/* Cabeçalho */
+.cabecalho {
+    width: 100%;
+    min-height: 75px;
+    padding: 10px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #3a3020;
+    background: #080808;
+    box-sizing: border-box;
+}
+
+/* Logo e nome da barbearia */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.marca span {
+    color: #e6b52c;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Link voltar */
+.voltar {
+    color: #e6b52c;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Conteúdo principal */
+.container-confirmacao {
+    width: min(680px, calc(100% - 32px));
+    margin: 45px auto;
+    box-sizing: border-box;
+}
+
+/* Ajuste para celular */
+@media (max-width: 600px) {
+    .cabecalho {
+        padding: 10px 16px;
+    }
+
+    .marca img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .marca span {
+        font-size: 16px;
+    }
+
+    .container-confirmacao {
+        margin: 30px auto;
+    }
+}

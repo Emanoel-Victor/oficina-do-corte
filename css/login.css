@@ -1,0 +1,174 @@
+
+/* ==========================================
+   OFICINA DO CORTE - LOGIN
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(
+            circle at top,
+            #33260d 0%,
+            #111111 35%,
+            #080808 80%
+        );
+
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 35px;
+
+    background: #17181a;
+    border: 1px solid #51401b;
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    text-align: center;
+}
+
+.login-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.login-card h1 {
+    color: #e8b83f;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.login-subtitulo {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.login-divisor {
+    height: 1px;
+    background: #393127;
+    margin: 28px 0;
+}
+
+#formLogin {
+    text-align: left;
+}
+
+#formLogin label {
+    display: block;
+    margin-bottom: 9px;
+    color: #ddd;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#formLogin > input,
+.campo-senha input {
+    width: 100%;
+    background: #0c0c0c;
+    border: 1px solid #393939;
+    border-radius: 9px;
+    padding: 14px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+#formLogin > input {
+    margin-bottom: 22px;
+}
+
+#formLogin input:focus {
+    border-color: #e8b83f;
+}
+
+.campo-senha {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.campo-senha input {
+    padding-right: 85px;
+}
+
+.campo-senha button {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #e8b83f;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 8px;
+}
+
+.btn-entrar {
+    width: 100%;
+    padding: 15px;
+    background: #e8b83f;
+    border: none;
+    border-radius: 9px;
+    color: #111;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-entrar:hover {
+    background: #f5cd65;
+    transform: translateY(-1px);
+}
+
+.btn-entrar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.mensagem-login {
+    margin-top: 18px;
+    color: #e8b83f;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.login-rodape {
+    margin-top: 28px;
+    font-size: 11px;
+    color: #777;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    .login-card h1 {
+        font-size: 24px;
+    }
+}

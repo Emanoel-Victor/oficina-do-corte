@@ -1,0 +1,152 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #090909;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+.cabecalho {
+    min-height: 85px;
+    border-bottom: 1px solid #242424;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 7%;
+}
+
+.voltar {
+    text-decoration: none;
+    color: #c99a32;
+    font-size: 14px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d4a53b;
+    font-weight: bold;
+}
+
+.marca img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 55px 25px;
+}
+
+.introducao {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.etiqueta {
+    color: #c99a32;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.introducao h1 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.introducao p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.grade-servicos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cartao-servico {
+    background: #111;
+    border: 1px solid #292929;
+    border-radius: 14px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: border-color 0.2s;
+}
+
+.cartao-servico:hover {
+    border-color: #c99a32;
+}
+
+.servico-icone {
+    font-size: 30px;
+    color: #c99a32;
+}
+
+.cartao-servico h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.servico-duracao {
+    color: #999;
+    font-size: 13px;
+}
+
+.servico-preco {
+    color: #d4a53b;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.botao-agendar {
+    margin-top: auto;
+    background: #c99a32;
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #111;
+}
+
+.botao-agendar:hover {
+    background: #e5b84e;
+}
+
+.mensagem-vazia {
+    grid-column: 1 / -1;
+    color: #999;
+    text-align: center;
+    padding: 40px;
+}
+
+@media (max-width: 850px) {
+    .grade-servicos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .grade-servicos {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho {
+        padding: 15px;
+    }
+
+    .introducao h1 {
+        font-size: 28px;
+    }
+}

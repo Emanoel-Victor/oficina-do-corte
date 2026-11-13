@@ -1,0 +1,161 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   NAVEGAÇÃO ADMINISTRATIVA
+   DESKTOP + MOBILE
+========================================== */
+
+/* ==========================================
+   1. ESTRUTURA GLOBAL
+========================================== */
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    background: #090909;
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+/* ==========================================
+   2. ESTRUTURA DO PAINEL
+========================================== */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    min-width: 0;
+}
+
+.app > .sidebar {
+    flex-shrink: 0;
+}
+
+.app > main {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+
+    opacity: 1;
+    filter: blur(0);
+
+    transition:
+        opacity 180ms ease,
+        filter 180ms ease;
+}
+
+/* ==========================================
+   3. TRANSIÇÃO ENTRE ABAS
+========================================== */
+
+.app.app-navegando > main {
+    opacity: 0.55;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+/* ==========================================
+   4. INDICADOR DE CARREGAMENTO
+========================================== */
+
+.app.app-navegando::after {
+    content: "Carregando...";
+
+    position: fixed;
+
+    top: 50%;
+    left: calc(
+        50% + var(--sidebar-largura, 260px) / 2
+    );
+
+    transform: translate(-50%, -50%);
+
+    z-index: 1000;
+
+    padding: 14px 22px;
+
+    border: 1px solid #5a451a;
+    border-radius: 10px;
+
+    background: #171717;
+    color: #e8b83f;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25);
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   5. PROTEÇÃO VISUAL
+========================================== */
+
+html.verificando-acesso .app > main {
+    visibility: hidden;
+}
+
+/* ==========================================
+   6. RESPONSIVIDADE - TABLETS
+========================================== */
+
+@media (max-width: 900px) and (min-width: 701px) {
+
+    .app > main {
+        min-width: 0;
+    }
+}
+
+/* ==========================================
+   7. RESPONSIVIDADE - CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .app {
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .app > .sidebar {
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .app > main {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .app.app-navegando::after {
+        left: 50%;
+        top: 50%;
+    }
+}
+
+/* ==========================================
+   8. ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app > main {
+        transition: none;
+    }
+
+    .app.app-navegando > main {
+        filter: none;
+    }
+}

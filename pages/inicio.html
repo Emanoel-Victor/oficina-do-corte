@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Oficina do Corte | Início</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/inicio.css"
+    >
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+
+<body>
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <header class="topo">
+
+        <div class="marca">
+
+            <img
+                src="../assets/logo.png"
+                alt="Logo Oficina do Corte"
+            >
+
+            <span>Oficina do Corte</span>
+
+        </div>
+
+        <a
+            href="perfil.html"
+            class="perfil"
+            id="botaoPerfil"
+            aria-label="Abrir meu perfil"
+        >
+            CL
+        </a>
+
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ====================================== -->
+
+    <main class="conteudo">
+
+        <!-- BOAS-VINDAS -->
+
+        <section class="boas-vindas">
+
+            <p>SEJA BEM-VINDO</p>
+
+            <h1 id="nomeCliente">
+                Carregando seu perfil...
+            </h1>
+
+            <span>
+                Sua barbearia, do seu jeito.
+            </span>
+
+        </section>
+
+        <!-- =================================
+             AÇÕES PRINCIPAIS
+        ================================== -->
+
+        <section class="acoes">
+
+            <a
+                href="agendar.html"
+                class="acao destaque"
+                id="botaoAgendar"
+            >
+
+                <span class="icone">▦</span>
+
+                <strong>
+                    Agendar horário
+                </strong>
+
+                <small>
+                    Escolha o melhor horário para você.
+                </small>
+
+            </a>
+
+            <a
+                href="catalogo.html"
+                class="acao"
+                id="botaoServicos"
+            >
+
+                <span class="icone">✂</span>
+
+                <strong>
+                    Ver serviços
+                </strong>
+
+                <small>
+                    Conheça nossos serviços e preços.
+                </small>
+
+            </a>
+
+        </section>
+
+        <!-- =================================
+             MEUS AGENDAMENTOS
+        ================================== -->
+
+        <section
+            class="agendamentos"
+            aria-labelledby="tituloAgendamentos"
+        >
+
+            <div class="secao-titulo">
+
+                <h2 id="tituloAgendamentos">
+                    Meus agendamentos
+                </h2>
+
+                <a
+                    href="meus-agendamentos.html"
+                    id="verTodosAgendamentos"
+                >
+                    Ver todos
+                </a>
+
+            </div>
+
+            <!--
+                Os agendamentos reais serão
+                inseridos aqui pelo inicio.js.
+            -->
+
+            <div
+                id="listaMeusAgendamentos"
+                aria-live="polite"
+                aria-busy="true"
+            >
+
+                <p
+                    id="mensagemAgendamentos"
+                    class="mensagem-agendamentos"
+                    role="status"
+                >
+                    Carregando seus agendamentos...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         MENU INFERIOR
+    ====================================== -->
+
+    <nav
+        class="menu-inferior"
+        aria-label="Navegação do cliente"
+    >
+
+        <a
+            href="inicio.html"
+            class="ativo"
+            aria-current="page"
+            id="menuInicio"
+        >
+
+            <span>⌂</span>
+
+            Início
+
+        </a>
+
+        <a
+            href="meus-agendamentos.html"
+            id="menuAgendamentos"
+        >
+
+            <span>▦</span>
+
+            Agendamentos
+
+        </a>
+
+        <a
+            href="perfil.html"
+            id="menuPerfil"
+        >
+
+            <span>♙</span>
+
+            Perfil
+
+        </a>
+
+    </nav>
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script
+        type="module"
+        src="../js/inicio.js"
+    ></script>
+
+</body>
+</html>

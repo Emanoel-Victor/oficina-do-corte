@@ -1,0 +1,753 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   MÓDULO FINANCEIRO
+   RESPONSIVO - DESKTOP E MOBILE
+========================================== */
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+.financeiro-conteudo {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+
+    padding: 35px;
+
+    background: #090909;
+    color: #f5f5f5;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.financeiro-conteudo *,
+.financeiro-conteudo *::before,
+.financeiro-conteudo *::after {
+    box-sizing: border-box;
+}
+
+.financeiro-conteudo button,
+.financeiro-conteudo input,
+.financeiro-conteudo select {
+    font-family: inherit;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.financeiro-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.financeiro-cabecalho > div {
+    min-width: 0;
+}
+
+.financeiro-etiqueta {
+    display: block;
+
+    color: #e8b83f;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.financeiro-cabecalho h1 {
+    margin: 0 0 10px;
+
+    font-size: 29px;
+    line-height: 1.3;
+}
+
+.financeiro-cabecalho p,
+.financeiro-painel-topo p {
+    color: #aaaaaa;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   BOTÃO ATUALIZAR
+========================================== */
+
+.financeiro-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 14px 20px;
+
+    background: #e8b83f;
+    color: #111111;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.financeiro-botao:hover {
+    background: #f4ca5d;
+}
+
+.financeiro-botao.atualizado {
+    background: #173b27;
+    color: #77e5a3;
+    border-color: #32764b;
+}
+
+.financeiro-botao.erro {
+    background: #462020;
+    color: #ffaaaa;
+    border-color: #873c3c;
+}
+
+.financeiro-botao:focus-visible {
+    outline: 2px solid #e8b83f;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   CARDS FINANCEIROS
+========================================== */
+
+.financeiro-cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+    margin-bottom: 25px;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+.financeiro-card {
+    min-width: 0;
+
+    background: #191a1d;
+
+    border: 1px solid #363636;
+    border-radius: 12px;
+
+    padding: 22px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.financeiro-card:hover {
+    background: #202124;
+    border-color: #484848;
+}
+
+.financeiro-card span {
+    display: block;
+
+    color: #bbbbbb;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.financeiro-card strong {
+    display: block;
+
+    color: #e8b83f;
+
+    font-size: 27px;
+    line-height: 1.25;
+
+    margin: 18px 0 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.financeiro-card small {
+    display: block;
+
+    color: #888888;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   PAINÉIS
+========================================== */
+
+.financeiro-painel {
+    min-width: 0;
+    max-width: 100%;
+
+    background: #17181a;
+
+    border: 1px solid #353535;
+    border-radius: 12px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.financeiro-painel-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.financeiro-painel-topo > div {
+    min-width: 0;
+}
+
+.financeiro-painel-topo h2 {
+    margin: 0 0 8px;
+
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.financeiro-painel-topo p {
+    color: #aaaaaa;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   FORMAS DE PAGAMENTO
+========================================== */
+
+.financeiro-metodos {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    min-width: 0;
+}
+
+.financeiro-metodo {
+    min-width: 0;
+
+    background: #101010;
+
+    border: 1px solid #343434;
+    border-radius: 10px;
+
+    padding: 22px;
+}
+
+.financeiro-metodo span {
+    display: block;
+
+    color: #aaaaaa;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.financeiro-metodo strong {
+    display: block;
+
+    margin-top: 15px;
+
+    color: #e8b83f;
+
+    font-size: 23px;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   CONTADOR E FILTROS
+========================================== */
+
+.financeiro-contador {
+    color: #e8b83f;
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.financeiro-filtros {
+    display: flex;
+    align-items: stretch;
+
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.financeiro-filtros input,
+.financeiro-filtros select,
+.financeiro-datas input {
+    min-height: 44px;
+
+    background: #101010;
+    color: #eeeeee;
+
+    border: 1px solid #383838;
+    border-radius: 9px;
+
+    padding: 13px;
+
+    font-size: 13px;
+    outline: none;
+}
+
+.financeiro-filtros input {
+    flex: 1;
+    min-width: 0;
+}
+
+.financeiro-filtros select {
+    min-width: 165px;
+}
+
+.financeiro-filtros input:focus,
+.financeiro-filtros select:focus,
+.financeiro-datas input:focus {
+    border-color: #e8b83f;
+}
+
+/* ==========================================
+   FILTROS POR DATA
+========================================== */
+
+.financeiro-datas {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.financeiro-datas[hidden],
+.financeiro-vazio[hidden] {
+    display: none;
+}
+
+.financeiro-datas label {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 8px;
+
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+.financeiro-datas input {
+    width: 100%;
+    min-width: 0;
+
+    color-scheme: dark;
+}
+
+/* ==========================================
+   TABELA FINANCEIRA
+========================================== */
+
+.financeiro-tabela-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #666666 #252525;
+}
+
+.financeiro-tabela {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+}
+
+.financeiro-tabela th,
+.financeiro-tabela td {
+    padding: 16px;
+
+    text-align: left;
+    vertical-align: middle;
+
+    border-bottom: 1px solid #333333;
+
+    font-size: 13px;
+}
+
+.financeiro-tabela th {
+    color: #e8b83f;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.financeiro-tabela td {
+    color: #dddddd;
+}
+
+.financeiro-tabela tbody tr:hover {
+    background: #202124;
+}
+
+/* ==========================================
+   STATUS FINANCEIRO
+========================================== */
+
+.financeiro-status {
+    display: inline-block;
+
+    background: #153223;
+    color: #6dd79b;
+
+    border-radius: 7px;
+
+    padding: 7px 11px;
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   MENSAGEM SEM REGISTROS
+========================================== */
+
+.financeiro-vazio {
+    text-align: center;
+
+    color: #888888;
+
+    padding: 35px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   RODAPÉ FINANCEIRO
+========================================== */
+
+.financeiro-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    border-top: 1px solid #383838;
+
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.financeiro-rodape span {
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+.financeiro-rodape strong {
+    color: #e8b83f;
+
+    font-size: 23px;
+
+    overflow-wrap: anywhere;
+}
+
+.financeiro-aviso {
+    color: #888888;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .financeiro-conteudo {
+        padding: 25px;
+    }
+
+    .financeiro-cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .financeiro-card {
+        padding: 20px;
+    }
+
+    .financeiro-metodos {
+        gap: 12px;
+    }
+
+    .financeiro-metodo {
+        padding: 18px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .financeiro-conteudo {
+        width: 100%;
+        min-width: 0;
+
+        padding: 20px 15px 30px;
+    }
+
+    /* Cabeçalho */
+
+    .financeiro-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .financeiro-cabecalho h1 {
+        font-size: 24px;
+    }
+
+    .financeiro-cabecalho p {
+        font-size: 13px;
+    }
+
+    .financeiro-botao {
+        align-self: flex-start;
+    }
+
+    /* Cards */
+
+    .financeiro-cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .financeiro-card {
+        padding: 16px 12px;
+        min-height: 115px;
+    }
+
+    .financeiro-card span {
+        font-size: 12px;
+    }
+
+    .financeiro-card strong {
+        margin: 12px 0 8px;
+
+        font-size: clamp(17px, 4.5vw, 24px);
+    }
+
+    .financeiro-card small {
+        font-size: 11px;
+    }
+
+    /* Painéis */
+
+    .financeiro-painel {
+        padding: 15px 12px;
+        border-radius: 12px;
+    }
+
+    .financeiro-painel-topo {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .financeiro-painel-topo h2 {
+        font-size: 18px;
+    }
+
+    .financeiro-painel-topo p {
+        font-size: 13px;
+    }
+
+    /* Formas de pagamento */
+
+    .financeiro-metodos {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .financeiro-metodo {
+        padding: 16px 12px;
+    }
+
+    .financeiro-metodo span {
+        font-size: 12px;
+    }
+
+    .financeiro-metodo strong {
+        font-size: 20px;
+    }
+
+    /* Filtros */
+
+    .financeiro-filtros {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .financeiro-filtros input,
+    .financeiro-filtros select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .financeiro-contador {
+        align-self: flex-start;
+    }
+
+    /* Datas */
+
+    .financeiro-datas {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .financeiro-datas label {
+        width: 100%;
+    }
+
+    .financeiro-datas input {
+        width: 100%;
+    }
+
+    /* Tabela */
+
+    .financeiro-tabela-container {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .financeiro-tabela {
+        min-width: 750px;
+    }
+
+    .financeiro-tabela th,
+    .financeiro-tabela td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    /* Rodapé */
+
+    .financeiro-rodape {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    .financeiro-rodape strong {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .financeiro-conteudo {
+        padding: 16px 12px 24px;
+    }
+
+    .financeiro-card {
+        padding: 13px 10px;
+    }
+
+    .financeiro-card strong {
+        font-size: 17px;
+    }
+
+    .financeiro-painel {
+        padding: 13px 10px;
+    }
+
+    .financeiro-metodos {
+        grid-template-columns: 1fr;
+    }
+
+    .financeiro-metodo {
+        padding: 15px;
+    }
+
+    .financeiro-metodo strong {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .financeiro-botao,
+    .financeiro-card {
+        transition: none;
+    }
+}

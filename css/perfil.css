@@ -1,0 +1,272 @@
+
+:root {
+    --fundo: #090909;
+    --painel: #17181a;
+    --borda: #353535;
+    --dourado: #e8b83f;
+    --texto: #f5f5f5;
+    --secundario: #aaa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+}
+
+.topo {
+    min-height: 66px;
+    padding: 10px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #423417;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--dourado);
+    font-weight: bold;
+}
+
+.marca img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--dourado);
+    color: #111;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.conteudo {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--dourado);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.cabecalho {
+    margin-bottom: 25px;
+}
+
+.etiqueta {
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.cabecalho > p:last-child {
+    color: var(--secundario);
+    font-size: 13px;
+}
+
+.cartao {
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.cartao h2 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.descricao {
+    color: var(--secundario);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.perfil-resumo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-color: #74591d;
+}
+
+.avatar-grande {
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+}
+
+.perfil-resumo h2 {
+    margin: 0 0 7px;
+}
+
+.perfil-resumo p {
+    margin: 0;
+    color: var(--secundario);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #101113;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: 1px solid var(--dourado);
+    border-color: var(--dourado);
+}
+
+input[readonly] {
+    color: #aaa;
+    background: #202123;
+    cursor: not-allowed;
+}
+
+.aviso {
+    color: #888;
+    font-size: 11px;
+}
+
+.botao-principal {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--dourado);
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-principal:hover:not(:disabled) {
+    background: #f4c957;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.mensagem {
+    min-height: 18px;
+    font-size: 13px;
+    margin: 12px 0 0;
+}
+
+.mensagem.sucesso {
+    color: #77e5a3;
+}
+
+.mensagem.erro {
+    color: #ff9999;
+}
+
+.botao-sair {
+    padding: 12px 20px;
+    border: 1px solid #b85b5b;
+    border-radius: 8px;
+    background: transparent;
+    color: #ff9999;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-sair:hover {
+    background: rgba(255, 100, 100, 0.1);
+}
+
+.menu-inferior {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 17px;
+    border-top: 1px solid #423417;
+    background: #111;
+}
+
+.menu-inferior a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #ddd;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.menu-inferior a span {
+    font-size: 19px;
+}
+
+.menu-inferior a.ativo {
+    color: var(--dourado);
+}
+
+@media (max-width: 600px) {
+    .conteudo {
+        padding: 22px 15px 35px;
+    }
+
+    .cartao {
+        padding: 18px;
+    }
+
+    .cabecalho h1 {
+        font-size: 24px;
+    }
+
+    .menu-inferior {
+        gap: 0;
+        justify-content: space-around;
+    }
+
+    .perfil-resumo {
+        gap: 12px;
+    }
+}

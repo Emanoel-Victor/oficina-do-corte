@@ -1,0 +1,670 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   MÓDULO CONFIGURAÇÕES
+   RESPONSIVO - DESKTOP E MOBILE
+========================================== */
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+.config-conteudo {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+
+    padding: 35px;
+
+    background: #090909;
+    color: #f5f5f5;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.config-conteudo *,
+.config-conteudo *::before,
+.config-conteudo *::after {
+    box-sizing: border-box;
+}
+
+.config-conteudo button,
+.config-conteudo input,
+.config-conteudo select {
+    font-family: inherit;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.config-cabecalho {
+    margin-bottom: 30px;
+}
+
+.config-subtitulo {
+    color: #e8b83f !important;
+
+    letter-spacing: 2px;
+    font-size: 11px;
+
+    margin-bottom: 12px;
+}
+
+.config-cabecalho h1 {
+    margin: 0 0 10px;
+
+    font-size: 32px;
+    line-height: 1.3;
+}
+
+.config-cabecalho p {
+    color: #aaaaaa;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   CARDS DE CONFIGURAÇÕES
+========================================== */
+
+.config-card {
+    min-width: 0;
+    max-width: 100%;
+
+    background: #18191b;
+
+    border: 1px solid #3d3d3d;
+    border-radius: 13px;
+
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.config-card h2 {
+    font-size: 21px;
+    line-height: 1.3;
+
+    margin-bottom: 8px;
+}
+
+.config-card > p {
+    color: #aaaaaa;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    margin-bottom: 24px;
+}
+
+/* ==========================================
+   GRID DOS FORMULÁRIOS
+========================================== */
+
+.config-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+.config-largura-total {
+    grid-column: 1 / -1;
+}
+
+/* ==========================================
+   CAMPOS DOS FORMULÁRIOS
+========================================== */
+
+.config-campo {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 9px;
+}
+
+.config-campo label {
+    color: #eaeaea;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.config-campo input,
+.config-campo select,
+.config-periodo input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 12px 13px;
+
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    background: #0e0e0f;
+    color: #ffffff;
+
+    font-size: 14px;
+
+    color-scheme: dark;
+
+    transition: border-color 0.2s ease;
+}
+
+.config-campo input:focus,
+.config-campo select:focus,
+.config-periodo input:focus {
+    outline: none;
+    border-color: #e8b83f;
+}
+
+.config-campo input:focus-visible,
+.config-campo select:focus-visible,
+.config-periodo input:focus-visible {
+    box-shadow: 0 0 0 3px rgba(232, 184, 63, 0.1);
+}
+
+/* ==========================================
+   CONFIGURAÇÃO DOS DIAS
+========================================== */
+
+.config-dia {
+    min-width: 0;
+
+    background: #111214;
+
+    border: 1px solid #343434;
+    border-radius: 10px;
+
+    padding: 17px;
+    margin-bottom: 13px;
+}
+
+.config-dia-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 13px;
+}
+
+.config-dia-nome {
+    min-width: 0;
+
+    font-weight: bold;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   ATIVAR OU DESATIVAR DIA
+========================================== */
+
+.config-dia-ativo {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 13px;
+    line-height: 1.4;
+
+    cursor: pointer;
+}
+
+.config-dia-ativo input {
+    flex-shrink: 0;
+
+    accent-color: #e8b83f;
+
+    width: 17px;
+    height: 17px;
+
+    cursor: pointer;
+}
+
+/* ==========================================
+   PERÍODOS DE FUNCIONAMENTO
+========================================== */
+
+.config-periodos {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    min-width: 0;
+}
+
+.config-periodo {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 8px;
+}
+
+.config-periodo label {
+    color: #aaaaaa;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   DIAS FECHADOS
+========================================== */
+
+.config-dia.fechado .config-periodos {
+    opacity: 0.35;
+}
+
+.config-dia.fechado .config-periodos input {
+    pointer-events: none;
+}
+
+/* ==========================================
+   OBSERVAÇÕES
+========================================== */
+
+.config-observacao {
+    margin-top: 18px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   AÇÕES E MENSAGENS
+========================================== */
+
+.config-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding-bottom: 30px;
+}
+
+#mensagemConfiguracoes {
+    color: #81e6a2;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   BOTÃO SALVAR
+========================================== */
+
+.config-salvar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 15px 25px;
+
+    background: #e8b83f;
+    color: #111111;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.config-salvar:hover {
+    background: #f6cb60;
+}
+
+.config-salvar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.config-salvar:focus-visible {
+    outline: 2px solid #e8b83f;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   BOTÃO SAIR - ESTILO BASE
+========================================== */
+
+.config-btn-sair {
+    width: 100%;
+
+    margin-top: 14px;
+    padding: 12px;
+
+    background: #30230f;
+
+    border: 1px solid #b88b28;
+    border-radius: 8px;
+
+    color: #f0bf42;
+
+    cursor: pointer;
+    text-align: left;
+}
+
+.config-btn-sair:hover {
+    background: #473316;
+}
+
+/* ==========================================
+   SESSÃO ADMINISTRATIVA
+========================================== */
+
+.config-sessao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    min-width: 0;
+
+    margin-top: 40px;
+    padding: 25px 0;
+
+    border-top: 1px solid #303030;
+}
+
+.config-sessao-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.config-sessao-info h2 {
+    margin: 0 0 8px;
+
+    color: #eeeeee;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.config-sessao-info p {
+    margin: 0;
+
+    color: #999999;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   BOTÃO SAIR DA CONTA
+========================================== */
+
+.config-sessao .config-btn-sair {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: auto;
+    min-height: 44px;
+
+    margin-top: 0;
+    padding: 10px 18px;
+
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #bbbbbb;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.config-sessao .config-btn-sair:hover {
+    color: #e3b341;
+
+    border-color: #e3b341;
+
+    background: rgba(227, 179, 65, 0.06);
+}
+
+.config-sessao .config-btn-sair:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.config-sessao .config-btn-sair:focus-visible {
+    outline: 2px solid #e3b341;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .config-conteudo {
+        padding: 25px;
+    }
+
+    .config-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .config-largura-total {
+        grid-column: 1;
+    }
+
+    .config-periodos {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .config-card {
+        padding: 22px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .config-conteudo {
+        width: 100%;
+        min-width: 0;
+
+        padding: 20px 15px 30px;
+    }
+
+    /* Cabeçalho */
+
+    .config-cabecalho {
+        margin-bottom: 25px;
+    }
+
+    .config-cabecalho h1 {
+        font-size: 24px;
+    }
+
+    .config-cabecalho p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* Cards */
+
+    .config-card {
+        padding: 18px 15px;
+        margin-bottom: 18px;
+    }
+
+    .config-card h2 {
+        font-size: 18px;
+    }
+
+    .config-card > p {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    /* Formulários */
+
+    .config-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .config-campo input,
+    .config-campo select,
+    .config-periodo input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Dias */
+
+    .config-dia {
+        padding: 15px 12px;
+    }
+
+    .config-dia-topo {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    .config-dia-nome {
+        font-size: 14px;
+    }
+
+    .config-periodos {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Salvar */
+
+    .config-acoes {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 12px;
+
+        padding-bottom: 25px;
+    }
+
+    #mensagemConfiguracoes {
+        width: 100%;
+        text-align: center;
+    }
+
+    .config-salvar {
+        width: 100%;
+    }
+
+    /* Sessão administrativa */
+
+    .config-sessao {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 18px;
+
+        margin-top: 30px;
+        padding: 24px 0;
+    }
+
+    .config-sessao .config-btn-sair {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .config-conteudo {
+        padding: 16px 12px 24px;
+    }
+
+    .config-card {
+        padding: 15px 12px;
+    }
+
+    .config-dia {
+        padding: 12px 10px;
+    }
+
+    .config-cabecalho h1 {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .config-campo input,
+    .config-campo select,
+    .config-periodo input,
+    .config-salvar,
+    .config-sessao .config-btn-sair {
+        transition: none;
+    }
+}

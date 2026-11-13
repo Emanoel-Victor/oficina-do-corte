@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Oficina do Corte | Entrar</title>
+
+    <!-- CSS DA PÁGINA DE LOGIN -->
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <!-- FAVICON DA BARBEARIA -->
+    <link
+        rel="icon"
+        type="image/png"
+        href="assets/logo.png"
+    >
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <!-- =====================================
+             PAINEL DA MARCA
+        ====================================== -->
+
+        <section class="brand-panel">
+
+            <img
+                class="brand-logo"
+                src="assets/logo.png"
+                alt="Logo Oficina do Corte"
+            >
+
+            <p class="eyebrow">
+                SISTEMA DE AGENDAMENTO
+            </p>
+
+            <h1>
+                Seu estilo.
+                <br>
+                <span>Seu horário.</span>
+            </h1>
+
+            <p class="brand-description">
+                Mais organização para o seu dia.
+                Clientes bem atendidos.
+                Negócio mais forte.
+            </p>
+
+            <p class="brand-footer">
+                OFICINA DO CORTE • DESDE 2019
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             PAINEL DE LOGIN
+        ====================================== -->
+
+        <section class="form-panel">
+
+            <div class="form-card">
+
+                <!-- MARCA PARA DISPOSITIVOS MÓVEIS -->
+
+                <div class="mobile-brand">
+
+                    <img
+                        src="assets/logo.png"
+                        alt="Logo Oficina do Corte"
+                    >
+
+                    <strong>
+                        Oficina do Corte
+                    </strong>
+
+                </div>
+
+                <!-- APRESENTAÇÃO -->
+
+                <p class="eyebrow">
+                    BEM-VINDO DE VOLTA
+                </p>
+
+                <h2>
+                    Acesse sua conta
+                </h2>
+
+                <p class="form-description">
+                    Entre para agendar seu horário
+                    ou gerenciar a barbearia.
+                </p>
+
+                <!-- =================================
+                     FORMULÁRIO DE LOGIN
+                ================================== -->
+
+                <form id="loginForm">
+
+                    <!-- E-MAIL OU TELEFONE -->
+
+                    <label for="email">
+                        E-mail ou telefone
+                    </label>
+
+                    <input
+                        id="email"
+                        type="text"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <!-- SENHA -->
+
+                    <div class="password-heading">
+
+                        <label for="password">
+                            Senha
+                        </label>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            id="togglePassword"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <!-- OPÇÕES DE LOGIN -->
+
+                    <div class="form-options">
+
+                        <label class="remember-label">
+
+                            <input type="checkbox">
+
+                            Lembrar de mim
+
+                        </label>
+
+                        <a
+                            href="#"
+                            id="forgotPassword"
+                        >
+                            Esqueci minha senha
+                        </a>
+
+                    </div>
+
+                    <!-- BOTÃO ENTRAR -->
+
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
+                        Entrar
+                    </button>
+
+                    <!-- MENSAGENS DO SISTEMA -->
+
+                    <p
+                        class="feedback"
+                        id="feedback"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+                <!-- CADASTRO -->
+
+                <p class="signup-text">
+
+                    Ainda não tem uma conta?
+
+                    <a
+                        href="#"
+                        id="createAccount"
+                    >
+                        Cadastre-se
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         JAVASCRIPT DO SISTEMA
+    ====================================== -->
+
+    <script
+        type="module"
+        src="js/app.js"
+    ></script>
+
+</body>
+
+</html>

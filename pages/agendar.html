@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Agendar horário | Oficina do Corte</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/agendar.css"
+    >
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="topo">
+
+        <a href="inicio.html" class="voltar">
+            ← Voltar
+        </a>
+
+        <div class="marca">
+            <img
+                src="../assets/logo.png"
+                alt="Logotipo da Oficina do Corte"
+            >
+
+            <span>Oficina do Corte</span>
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="container">
+
+        <!-- TÍTULO -->
+
+        <section class="cabecalho">
+
+            <p class="etapa">
+                ETAPA 1 DE 3
+            </p>
+
+            <h1>Agendar horário</h1>
+
+            <p>
+                Escolha o serviço que deseja realizar.
+            </p>
+
+        </section>
+
+        <!-- INDICADOR DE PROGRESSO -->
+
+        <section
+            class="progresso"
+            aria-label="Etapas do agendamento"
+        >
+
+            <div class="passo ativo">
+                1
+                <span>Serviço</span>
+            </div>
+
+            <div class="linha"></div>
+
+            <div class="passo">
+                2
+                <span>Data e hora</span>
+            </div>
+
+            <div class="linha"></div>
+
+            <div class="passo">
+                3
+                <span>Confirmação</span>
+            </div>
+
+        </section>
+
+        <!-- LISTA DE SERVIÇOS -->
+
+        <section class="servicos">
+
+            <h2>Escolha seu serviço</h2>
+
+            <div id="listaServicos"></div>
+
+        </section>
+
+        <!-- RESUMO E BOTÃO -->
+
+        <div class="resumo">
+
+            <span id="resumo">
+                Selecione um serviço para continuar.
+            </span>
+
+            <button
+                id="btnProximo"
+                type="button"
+                disabled
+            >
+                Próximo →
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/agendar.js"></script>
+
+</body>
+</html>

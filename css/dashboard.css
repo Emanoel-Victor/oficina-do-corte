@@ -1,0 +1,484 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   DASHBOARD ADMINISTRATIVO
+   VISUAL PRETO E DOURADO
+========================================== */
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
+
+.conteudo {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    padding: 35px;
+
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.conteudo,
+.conteudo *,
+.conteudo *::before,
+.conteudo *::after {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.subtitulo {
+    color: #e8b83f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.topo h1 {
+    color: #f5f5f5;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.topo p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    background: #e8b83f;
+    color: #111111;
+
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+/* ==========================================
+   INDICADORES DO DASHBOARD
+========================================== */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+/* TODOS OS INDICADORES COM BORDA DOURADA */
+
+.indicadores > .card {
+    min-width: 0;
+    padding: 22px;
+
+    background: #191a1d;
+    border: 1px solid #e3b341;
+    border-radius: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* TÍTULOS DOS INDICADORES */
+
+.indicadores > .card span {
+    display: block;
+    color: #bbbbbb;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* NÚMEROS DOS INDICADORES */
+
+.indicadores > .card h2 {
+    color: #e3b341;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 18px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+/* DESCRIÇÕES DOS INDICADORES */
+
+.indicadores > .card p {
+    color: #999999;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* DESTAQUE FINANCEIRO */
+
+.indicadores > .card.destaque {
+    background: #191a1d;
+    border-color: #e3b341;
+}
+
+.indicadores > .card.destaque h2 {
+    color: #e3b341;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.indicadores > .card:hover {
+    background: #202124;
+    border-color: #f3c64c;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   COMPATIBILIDADE COM OUTROS CARDS
+========================================== */
+
+.dashboard .card-indicador,
+.dashboard .card-metrica,
+.dashboard .stat-card {
+    background: #191a1d;
+    border: 1px solid #e3b341;
+    border-radius: 12px;
+}
+
+.dashboard .card-indicador .valor,
+.dashboard .card-metrica .valor,
+.dashboard .stat-card .valor,
+.dashboard .stat-card .number {
+    color: #e3b341;
+    font-weight: 700;
+}
+
+/* ==========================================
+   PAINEL DE INFORMAÇÕES
+========================================== */
+
+.painel {
+    min-width: 0;
+    background: #17181a;
+    border: 1px solid #353535;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.painel-topo {
+    margin-bottom: 25px;
+}
+
+.painel-topo h2 {
+    color: #f5f5f5;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.painel-topo p {
+    color: #999999;
+    font-size: 13px;
+}
+
+/* ==========================================
+   TABELA DE AGENDAMENTOS
+========================================== */
+
+.tabela-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.painel table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.painel th,
+.painel td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #333333;
+    font-size: 13px;
+}
+
+.painel th {
+    color: #e8b83f;
+    font-weight: 700;
+}
+
+.painel td {
+    color: #dddddd;
+}
+
+.painel tbody tr:hover {
+    background: rgba(227, 179, 65, 0.04);
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS
+========================================== */
+
+@media (max-width: 1100px) {
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .indicadores > .card {
+        padding: 20px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+    .conteudo {
+        width: 100%;
+        padding: 20px 12px 30px;
+    }
+
+    .topo {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .topo h1 {
+        font-size: 23px;
+        line-height: 1.25;
+    }
+
+    .topo p {
+        font-size: 13px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .indicadores > .card {
+        min-height: 130px;
+        padding: 15px 12px;
+    }
+
+    .indicadores > .card span {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .indicadores > .card h2 {
+        font-size: 23px;
+        line-height: 1.2;
+        margin: 14px 0 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .indicadores > .card p {
+        font-size: 11px;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    .painel {
+        padding: 16px 12px;
+    }
+
+    .painel-topo h2 {
+        font-size: 18px;
+    }
+
+    .tabela-container {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .painel table {
+        min-width: 650px;
+    }
+
+    .painel th,
+    .painel td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   CELULARES MUITO PEQUENOS
+========================================== */
+
+@media (max-width: 350px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   OFICINA DO CORTE
+   AJUSTES RESPONSIVOS DO DASHBOARD
+========================================== */
+
+/* Evitar que elementos ultrapassem o conteúdo */
+
+.conteudo {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.indicadores,
+.painel {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Tablets e notebooks menores */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+    .conteudo {
+        padding: 25px;
+    }
+
+    .indicadores > .card h2 {
+        font-size: clamp(22px, 2.5vw, 29px);
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 700px) {
+
+    .conteudo {
+        padding: 20px 14px 30px;
+    }
+
+    .topo {
+        min-width: 0;
+    }
+
+    .topo > div:first-child {
+        min-width: 0;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+        gap: 12px;
+    }
+
+    .indicadores > .card {
+        min-width: 0;
+        padding: 16px 12px;
+    }
+
+    .indicadores > .card h2 {
+        font-size: clamp(19px, 5vw, 24px);
+        overflow-wrap: anywhere;
+    }
+
+    .painel {
+        min-width: 0;
+        padding: 18px 14px;
+    }
+
+    .tabela-container {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* Celulares estreitos */
+
+@media (max-width: 420px) {
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .indicadores > .card {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .indicadores > .card h2 {
+        font-size: 27px;
+    }
+
+    .topo h1 {
+        font-size: 22px;
+    }
+}
+
+
+/* ==========================================
+   DASHBOARD - BORDAS MINIMALISTAS
+========================================== */
+
+/* Todos os indicadores com borda cinza */
+
+.indicadores > .card,
+.indicadores > .card.destaque {
+    background: #191a1d;
+    border: 1px solid #353535;
+    border-radius: 12px;
+}
+
+/* Manter números dourados */
+
+.indicadores > .card h2,
+.indicadores > .card.destaque h2 {
+    color: #e3b341;
+}
+
+/* Hover discreto */
+
+.indicadores > .card:hover,
+.indicadores > .card.destaque:hover {
+    background: #202124;
+    border-color: #484848;
+}
+
+/* Outros modelos de indicadores */
+
+.dashboard .card-indicador,
+.dashboard .card-metrica,
+.dashboard .stat-card {
+    border-color: #353535;
+}

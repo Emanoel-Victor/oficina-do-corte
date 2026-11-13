@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-acesso">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard | Oficina do Corte</title>
+
+    <!-- ESTILOS -->
+
+    <link
+        id="estiloModulo"
+        rel="stylesheet"
+        href="../css/dashboard.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/sidebar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/navegacao.css"
+    >
+
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+
+    <!-- PROTEÇÃO DO ADMINISTRADOR -->
+
+    <script
+        type="module"
+        src="../js/proteger-admin.js"
+    ></script>
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <img
+                    src="../assets/logo.png"
+                    alt="Logotipo da Oficina do Corte"
+                >
+
+                <h2>Oficina do Corte</h2>
+
+                <p>Painel Administrativo</p>
+
+            </div>
+
+            <nav
+                class="menu"
+                aria-label="Menu administrativo"
+            >
+
+                <a
+                    href="dashboard.html"
+                    class="ativo"
+                    aria-current="page"
+                >
+                    ⌂ Dashboard
+                </a>
+
+                <a href="agendamentos.html">
+                    ▦ Agendamentos
+                </a>
+
+                <a href="clientes.html">
+                    ♙ Clientes
+                </a>
+
+                <a href="fila.html">
+                    ♧ Fila de Espera
+                </a>
+
+                <a href="servicos.html">
+                    ✂ Serviços
+                </a>
+
+                <a href="financeiro.html">
+                    $ Financeiro
+                </a>
+
+                <a href="relatorios.html">
+                    ▥ Relatórios
+                </a>
+
+                <a href="configuracoes.html">
+                    ⚙ Configurações
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <a href="dashboard.html">
+                    ← Voltar ao Dashboard
+                </a>
+
+                <button
+                    type="button"
+                    id="btnSairAdmin"
+                    class="btn-sair"
+                >
+                    ↪ Sair da conta
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="conteudo">
+
+            <!-- CABEÇALHO -->
+
+            <header class="topo">
+
+                <div>
+
+                    <p class="subtitulo">
+                        PAINEL ADMINISTRATIVO
+                    </p>
+
+                    <h1>Olá, Barbeiro! 💈</h1>
+
+                    <p>
+                        Confira o movimento da sua barbearia.
+                    </p>
+
+                </div>
+
+                <div
+                    class="avatar"
+                    aria-label="Oficina do Corte"
+                >
+                    OC
+                </div>
+
+            </header>
+
+            <!-- INDICADORES -->
+
+            <section
+                class="indicadores"
+                aria-label="Indicadores da barbearia"
+            >
+
+                <article class="card">
+
+                    <span>
+                        Agendamentos de hoje
+                    </span>
+
+                    <h2 id="totalHoje">0</h2>
+
+                    <p>
+                        Reservas confirmadas para hoje
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <span>
+                        Próximos agendamentos
+                    </span>
+
+                    <h2 id="totalProximos">0</h2>
+
+                    <p>
+                        Reservas futuras confirmadas
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <span>
+                        Atendimentos concluídos
+                    </span>
+
+                    <h2 id="totalConcluidos">0</h2>
+
+                    <p>
+                        Agendamentos e fila finalizados
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <span>
+                        Clientes aguardando
+                    </span>
+
+                    <h2 id="totalFila">0</h2>
+
+                    <p>
+                        Clientes na Fila de Espera
+                    </p>
+
+                </article>
+
+                <article class="card destaque">
+
+                    <span>
+                        Recebido hoje
+                    </span>
+
+                    <h2 id="recebidoHoje">
+                        R$ 0,00
+                    </h2>
+
+                    <p>
+                        Pagamentos registrados hoje
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <span>
+                        Recebido no mês
+                    </span>
+
+                    <h2 id="recebidoMes">
+                        R$ 0,00
+                    </h2>
+
+                    <p>
+                        Pagamentos registrados neste mês
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <span>
+                        Pagamentos pendentes
+                    </span>
+
+                    <h2 id="totalPendente">
+                        R$ 0,00
+                    </h2>
+
+                    <p>
+                        Valores ainda não recebidos
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <span>
+                        Valor agendado para hoje
+                    </span>
+
+                    <h2 id="valorHoje">
+                        R$ 0,00
+                    </h2>
+
+                    <p>
+                        Reservas confirmadas, não faturamento
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- PRÓXIMOS AGENDAMENTOS -->
+
+            <section class="painel">
+
+                <div class="painel-topo">
+
+                    <div>
+
+                        <h2>
+                            Próximos agendamentos
+                        </h2>
+
+                        <p>
+                            Clientes com horários registrados.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- TABELA -->
+
+                <div class="tabela-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Cliente</th>
+                                <th scope="col">Serviço</th>
+                                <th scope="col">Data</th>
+                                <th scope="col">Horário</th>
+                                <th scope="col">Valor</th>
+                                <th scope="col">Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tabelaAgendamentos">
+
+                            <tr>
+                                <td colspan="6">
+                                    Carregando agendamentos...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT DO DASHBOARD -->
+
+    <script
+        type="module"
+        src="../js/dashboard.js"
+    ></script>
+
+</body>
+</html>

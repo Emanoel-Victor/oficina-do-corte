@@ -1,0 +1,289 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 6%;
+    border-bottom: 1px solid #493817;
+    background: #050505;
+}
+
+.voltar {
+    color: #f3cf75;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f3cf75;
+    font-weight: bold;
+}
+
+.marca img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 0 20px 140px;
+}
+
+.etapa {
+    color: #d9a72e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.cabecalho > p:last-child {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.progresso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 35px 0;
+}
+
+.passo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #777;
+    font-size: 12px;
+}
+
+.passo.ativo,
+.passo.concluido {
+    color: #f3cf75;
+}
+
+.linha {
+    flex: 1;
+    height: 1px;
+    background: #454545;
+    margin: 0 10px;
+}
+
+/* RESUMO DO SERVIÇO */
+
+.resumo-servico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    background: #17191c;
+    border: 1px solid #493817;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.resumo-servico small {
+    color: #d9a72e;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.resumo-servico h3 {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.resumo-servico p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.icone {
+    font-size: 30px;
+    color: #f3cf75;
+}
+
+/* DATA */
+
+.selecao-data,
+.selecao-horario {
+    margin-bottom: 30px;
+}
+
+.selecao-data h2,
+.selecao-horario h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+#dataAgendamento {
+    width: 100%;
+    max-width: 350px;
+    padding: 15px;
+    background: #17191c;
+    color: #fff;
+    border: 1px solid #493817;
+    border-radius: 9px;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+.mensagem {
+    color: #d9a72e;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+#horarioFuncionamento {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* HORÁRIOS */
+
+.lista-horarios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.horario {
+    padding: 14px 8px;
+    background: #17191c;
+    border: 1px solid #393939;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.horario:hover {
+    border-color: #d9a72e;
+}
+
+.horario.selecionado {
+    background: #d9a72e;
+    color: #111;
+    border-color: #f3cf75;
+    font-weight: bold;
+}
+
+.horario:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.aviso {
+    padding: 16px;
+    background: #211b0e;
+    border: 1px solid #493817;
+    border-radius: 10px;
+}
+
+.aviso strong {
+    color: #f3cf75;
+    font-size: 13px;
+}
+
+.aviso p {
+    color: #ccc;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+/* RODAPÉ */
+
+.rodape {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 6%;
+    background: #111;
+    border-top: 1px solid #493817;
+    z-index: 10;
+}
+
+.resumo-selecao {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resumo-selecao span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.resumo-selecao strong {
+    color: #f3cf75;
+    font-size: 13px;
+}
+
+.rodape button {
+    padding: 14px 28px;
+    background: #d9a72e;
+    color: #17120a;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.rodape button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin-top: 25px;
+    }
+
+    .cabecalho h1 {
+        font-size: 23px;
+    }
+
+    .lista-horarios {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .rodape {
+        padding: 13px;
+    }
+
+    .rodape button {
+        padding: 13px 18px;
+    }
+}

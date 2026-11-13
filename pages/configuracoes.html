@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-acesso">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Configurações | Oficina do Corte</title>
+
+    <!-- PROTEÇÃO VISUAL DURANTE AUTENTICAÇÃO -->
+    <style>
+        html.verificando-acesso body {
+            visibility: hidden;
+        }
+    </style>
+
+    <!-- ESTILOS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/dashboard.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/sidebar.css"
+    >
+
+    <link
+        id="estiloModulo"
+        rel="stylesheet"
+        href="../css/configuracoes.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/navegacao.css"
+    >
+
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+
+    <!-- PROTEÇÃO ADMINISTRATIVA -->
+    <script
+        type="module"
+        src="../js/proteger-admin.js"
+    ></script>
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <img
+                    src="../assets/logo.png"
+                    alt="Logotipo da Oficina do Corte"
+                >
+
+                <h2>Oficina do Corte</h2>
+
+                <p>Painel Administrativo</p>
+
+            </div>
+
+            <nav
+                class="menu"
+                aria-label="Menu administrativo"
+            >
+
+                <a href="dashboard.html">
+                    ⌂ Dashboard
+                </a>
+
+                <a href="agendamentos.html">
+                    ▦ Agendamentos
+                </a>
+
+                <a href="clientes.html">
+                    ♙ Clientes
+                </a>
+
+                <a href="fila.html">
+                    ♧ Fila de Espera
+                </a>
+
+                <a href="servicos.html">
+                    ✂ Serviços
+                </a>
+
+                <a href="financeiro.html">
+                    $ Financeiro
+                </a>
+
+                <a href="relatorios.html">
+                    ▥ Relatórios
+                </a>
+
+                <a
+                    href="configuracoes.html"
+                    class="ativo"
+                    aria-current="page"
+                >
+                    ⚙ Configurações
+                </a>
+
+            </nav>
+
+            <!-- RODAPÉ MINIMALISTA -->
+            <div class="sidebar-footer">
+                <span class="sidebar-rodape">
+                    Oficina do Corte
+                </span>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="config-conteudo">
+
+            <!-- CABEÇALHO -->
+            <header class="config-cabecalho">
+
+                <div>
+
+                    <p class="config-subtitulo">
+                        PAINEL ADMINISTRATIVO
+                    </p>
+
+                    <h1>Configurações</h1>
+
+                    <p>
+                        Personalize o funcionamento
+                        da sua barbearia.
+                    </p>
+
+                </div>
+
+            </header>
+
+            <!-- FORMULÁRIO DE CONFIGURAÇÕES -->
+            <form id="formConfiguracoes">
+
+                <!-- DADOS DA BARBEARIA -->
+                <section class="config-card">
+
+                    <h2>Dados da barbearia</h2>
+
+                    <p>
+                        Informações gerais do estabelecimento.
+                    </p>
+
+                    <div class="config-grid">
+
+                        <div class="config-campo">
+
+                            <label for="nomeBarbearia">
+                                Nome da barbearia
+                            </label>
+
+                            <input
+                                id="nomeBarbearia"
+                                type="text"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="config-campo">
+
+                            <label for="telefoneBarbearia">
+                                Telefone / WhatsApp
+                            </label>
+
+                            <input
+                                id="telefoneBarbearia"
+                                type="tel"
+                                maxlength="20"
+                                placeholder="(84) 99999-9999"
+                            >
+
+                        </div>
+
+                        <div class="config-campo config-largura-total">
+
+                            <label for="enderecoBarbearia">
+                                Endereço
+                            </label>
+
+                            <input
+                                id="enderecoBarbearia"
+                                type="text"
+                                maxlength="200"
+                                placeholder="Rua, número, bairro e cidade"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- HORÁRIOS DE FUNCIONAMENTO -->
+                <section class="config-card">
+
+                    <h2>Horários de funcionamento</h2>
+
+                    <p>
+                        Configure os períodos de
+                        atendimento de cada dia.
+                    </p>
+
+                    <div id="listaHorarios"></div>
+
+                </section>
+
+                <!-- REGRAS DE AGENDAMENTO -->
+                <section class="config-card">
+
+                    <h2>Regras de agendamento</h2>
+
+                    <p>
+                        Defina os intervalos e o tempo
+                        padrão dos serviços.
+                    </p>
+
+                    <div class="config-grid">
+
+                        <div class="config-campo">
+
+                            <label for="intervaloAgendamento">
+                                Intervalo entre horários (minutos)
+                            </label>
+
+                            <select id="intervaloAgendamento">
+                                <option value="15">
+                                    15 minutos
+                                </option>
+                                <option value="30">
+                                    30 minutos
+                                </option>
+                                <option value="60">
+                                    60 minutos
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="config-campo">
+
+                            <label for="duracaoPadrao">
+                                Duração padrão (minutos)
+                            </label>
+
+                            <input
+                                id="duracaoPadrao"
+                                type="number"
+                                min="15"
+                                max="240"
+                                step="5"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="config-campo">
+
+                            <label for="antecedenciaMinima">
+                                Antecedência mínima (minutos)
+                            </label>
+
+                            <input
+                                id="antecedenciaMinima"
+                                type="number"
+                                min="0"
+                                max="1440"
+                                step="5"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- POLÍTICA DE REEMBOLSO -->
+                <section class="config-card">
+
+                    <h2>Política de reembolso</h2>
+
+                    <p>
+                        Percentual previsto para devolução
+                        em caso de falta.
+                    </p>
+
+                    <div class="config-grid">
+
+                        <div class="config-campo">
+
+                            <label for="percentualReembolso">
+                                Reembolso por falta (%)
+                            </label>
+
+                            <input
+                                id="percentualReembolso"
+                                type="number"
+                                min="0"
+                                max="100"
+                                step="1"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <p class="config-observacao">
+                        Esta configuração registra a
+                        política da barbearia.
+                        Não realiza devoluções financeiras
+                        automaticamente.
+                    </p>
+
+                </section>
+
+                <!-- SALVAR CONFIGURAÇÕES -->
+                <div class="config-acoes">
+
+                    <p
+                        id="mensagemConfiguracoes"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <button
+                        type="submit"
+                        class="config-salvar"
+                    >
+                        Salvar configurações
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- SESSÃO ADMINISTRATIVA -->
+            <section
+                class="config-sessao"
+                aria-labelledby="tituloSessao"
+            >
+
+                <div class="config-sessao-info">
+
+                    <h2 id="tituloSessao">
+                        Sessão administrativa
+                    </h2>
+
+                    <p>
+                        Encerre seu acesso ao painel
+                        com segurança.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="btnSairAdmin"
+                    class="config-btn-sair"
+                >
+                    Sair da conta
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script
+        type="module"
+        src="../js/configuracoes.js"
+    ></script>
+
+    <script src="../js/navegacao.js"></script>
+
+</body>
+</html>

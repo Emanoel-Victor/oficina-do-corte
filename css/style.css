@@ -1,0 +1,430 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   ESTILO GLOBAL E TELA DE LOGIN
+   VERSÃO ATUALIZADA
+========================================== */
+
+/* ==========================================
+   1. FONTES
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+/* ==========================================
+   2. VARIÁVEIS GLOBAIS
+========================================== */
+
+:root {
+    --black: #090909;
+    --gold: #d9a72e;
+    --gold-light: #f3cf75;
+    --white: #f7f5ef;
+    --muted: #a7a7a7;
+}
+
+/* ==========================================
+   3. CONFIGURAÇÕES GLOBAIS
+========================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: var(--black);
+    color: var(--white);
+
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* ==========================================
+   4. ESTRUTURA DO LOGIN
+========================================== */
+
+.login-page {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* ==========================================
+   5. PAINEL DA MARCA
+========================================== */
+
+.brand-panel {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 55px 8%;
+
+    text-align: center;
+    overflow: hidden;
+
+    background: radial-gradient(
+        circle at 50% 45%,
+        #382a0e 0,
+        #17130b 45%,
+        #080808 100%
+    );
+
+    border-right: 1px solid rgba(217, 167, 46, 0.3);
+}
+
+.brand-logo {
+    width: min(260px, 65%);
+    aspect-ratio: 1;
+
+    object-fit: contain;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.brand-panel h1 {
+    margin: 0;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.brand-panel h1 span {
+    color: var(--gold-light);
+}
+
+.brand-description {
+    max-width: 390px;
+
+    color: #d1cec5;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.brand-footer {
+    position: absolute;
+    bottom: 22px;
+
+    color: #8f8a7e;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   6. PAINEL DO FORMULÁRIO
+========================================== */
+
+.form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 48px 7%;
+
+    background: linear-gradient(
+        145deg,
+        #101214,
+        #080909
+    );
+}
+
+.form-card {
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.form-card h2 {
+    margin: 0;
+
+    font-size: clamp(27px, 3vw, 35px);
+}
+
+.form-description {
+    margin: 10px 0 32px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   7. CAMPOS DO LOGIN
+   ESTILOS ISOLADOS
+========================================== */
+
+.login-page form > label,
+.login-page .password-heading label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #e9e6df;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-page input[type="text"],
+.login-page input[type="password"] {
+    width: 100%;
+    height: 50px;
+
+    margin-bottom: 22px;
+    padding: 0 15px;
+
+    color: var(--white);
+    background: #171a1d;
+
+    border: 1px solid #34383b;
+    border-radius: 9px;
+
+    outline: none;
+}
+
+.login-page input::placeholder {
+    color: #777d81;
+}
+
+.login-page input:focus {
+    border-color: var(--gold);
+
+    box-shadow: 0 0 0 3px
+        rgba(217, 167, 46, 0.12);
+}
+
+/* ==========================================
+   8. SENHA E OPÇÕES
+========================================== */
+
+.password-heading,
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.login-page .text-button,
+.login-page .form-options a,
+.login-page .signup-text a {
+    padding: 0;
+
+    color: var(--gold-light);
+    background: none;
+
+    border: 0;
+
+    text-decoration: none;
+
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.form-options {
+    gap: 12px;
+    margin: -3px 0 25px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #c6c4bd;
+
+    font-size: 12px;
+}
+
+.remember-label input {
+    accent-color: var(--gold);
+}
+
+/* ==========================================
+   9. BOTÃO PRINCIPAL DO LOGIN
+========================================== */
+
+.login-page .primary-button {
+    width: 100%;
+    height: 51px;
+
+    color: #17120a;
+
+    background: linear-gradient(
+        100deg,
+        #c99522,
+        #f0c75c
+    );
+
+    border: 0;
+    border-radius: 9px;
+
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-page .primary-button:hover {
+    filter: brightness(1.08);
+}
+
+.login-page .primary-button:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   10. MENSAGENS E LINKS
+========================================== */
+
+.login-page .feedback {
+    min-height: 18px;
+
+    margin: 12px 0 0;
+
+    color: var(--gold-light);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+.login-page .signup-text {
+    margin: 26px 0 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    text-align: center;
+}
+
+.login-page .signup-text a {
+    font-weight: 700;
+}
+
+.login-page .demo-note {
+    margin-top: 34px;
+
+    color: #666b6e;
+
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ==========================================
+   11. RESPONSIVIDADE DO LOGIN
+========================================== */
+
+@media (max-width: 760px) {
+
+    .login-page {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .brand-panel {
+        display: none;
+    }
+
+    .form-panel {
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        padding: 32px 22px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 12px;
+        margin-bottom: 48px;
+
+        color: var(--gold-light);
+
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .mobile-brand img {
+        width: 58px;
+        height: 58px;
+
+        object-fit: contain;
+    }
+}
+
+/* ==========================================
+   12. TELAS MUITO PEQUENAS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .form-panel {
+        padding: 24px 16px;
+    }
+
+    .mobile-brand {
+        gap: 8px;
+        margin-bottom: 32px;
+
+        font-size: 18px;
+    }
+
+    .mobile-brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .form-card h2 {
+        font-size: 26px;
+    }
+}
+
+/* ==========================================
+   13. ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-page *,
+    .login-page *::before,
+    .login-page *::after {
+        scroll-behavior: auto;
+        transition-duration: 0.01ms;
+        animation-duration: 0.01ms;
+    }
+}

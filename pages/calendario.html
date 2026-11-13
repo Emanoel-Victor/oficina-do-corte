@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Escolher horário | Oficina do Corte</title>
+
+    <link rel="stylesheet" href="../css/calendario.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+</head>
+<body>
+
+    <header class="topo">
+        <a href="agendar.html" class="voltar">← Voltar</a>
+
+        <div class="marca">
+            <img src="../assets/logo.png" alt="Oficina do Corte">
+            <span>Oficina do Corte</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="cabecalho">
+            <p class="etapa">ETAPA 2 DE 3</p>
+            <h1>Escolha a data e o horário</h1>
+            <p>Selecione quando deseja ser atendido.</p>
+        </section>
+
+        <section class="progresso">
+            <div class="passo concluido">✓ <span>Serviço</span></div>
+            <div class="linha"></div>
+            <div class="passo ativo">2 <span>Data e hora</span></div>
+            <div class="linha"></div>
+            <div class="passo">3 <span>Confirmação</span></div>
+        </section>
+
+        <section class="resumo-servico">
+            <div>
+                <small>SEU SERVIÇO</small>
+                <h3 id="nomeServico">Carregando...</h3>
+                <p id="precoServico"></p>
+            </div>
+            <span class="icone">✂</span>
+        </section>
+
+        <section class="selecao-data">
+            <h2>1. Escolha o dia</h2>
+
+            <input
+                type="date"
+                id="dataAgendamento"
+                aria-label="Escolha a data do agendamento"
+            >
+
+            <p id="mensagemData" class="mensagem"></p>
+        </section>
+
+        <section class="selecao-horario">
+            <h2>2. Horários disponíveis</h2>
+
+            <p id="horarioFuncionamento">
+                Escolha uma data para visualizar os horários.
+            </p>
+
+            <div id="listaHorarios" class="lista-horarios"></div>
+
+            <p id="mensagemHorario" class="mensagem"></p>
+        </section>
+
+        <section class="aviso">
+            <strong>Importante</strong>
+            <p>
+                Os horários são atualizados conforme a disponibilidade da barbearia.
+                Sua reserva será efetivada somente após a confirmação do agendamento.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="resumo-selecao">
+            <span id="resumoData">Nenhuma data selecionada</span>
+            <strong id="resumoHorario">Nenhum horário selecionado</strong>
+        </div>
+
+        <button id="btnContinuar" disabled>
+            Próximo →
+        </button>
+    </footer>
+
+    <script type="module" src="../js/calendario.js"></script>
+
+</body>
+</html>

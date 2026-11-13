@@ -1,0 +1,923 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   FILA DE ESPERA E PAGAMENTOS
+   RESPONSIVO - DESKTOP E MOBILE
+========================================== */
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+.fila-conteudo {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+
+    padding: 35px;
+
+    background: #090909;
+    color: #f5f5f5;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.fila-conteudo *,
+.fila-conteudo *::before,
+.fila-conteudo *::after,
+.fila-modal,
+.fila-modal *,
+.fila-modal *::before,
+.fila-modal *::after {
+    box-sizing: border-box;
+}
+
+.fila-conteudo button,
+.fila-conteudo input,
+.fila-conteudo select,
+.fila-modal button,
+.fila-modal input,
+.fila-modal select {
+    font-family: inherit;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.fila-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.fila-cabecalho > div {
+    min-width: 0;
+}
+
+.fila-etiqueta {
+    display: block;
+
+    color: #e8b83f;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.fila-cabecalho h1 {
+    margin: 0 0 10px;
+
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.fila-cabecalho p,
+.fila-painel-topo p {
+    color: #aaaaaa;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.botao-dourado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8b83f;
+    color: #111111;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 14px 20px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.botao-dourado:hover {
+    background: #f3c95c;
+}
+
+.botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: #dddddd;
+
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    padding: 12px 16px;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.botao-secundario:hover {
+    border-color: #e8b83f;
+    color: #e8b83f;
+}
+
+.fila-conteudo button:focus-visible,
+.fila-modal button:focus-visible,
+.fila-modal input:focus-visible,
+.fila-modal select:focus-visible {
+    outline: 2px solid #e8b83f;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   INDICADORES
+========================================== */
+
+.fila-indicadores {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+    margin-bottom: 35px;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+.fila-card {
+    min-width: 0;
+
+    background: #191a1d;
+
+    border: 1px solid #363636;
+    border-radius: 12px;
+
+    padding: 22px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.fila-card:hover {
+    background: #202124;
+    border-color: #484848;
+}
+
+.fila-card span {
+    display: block;
+
+    color: #bbbbbb;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.fila-card strong {
+    display: block;
+
+    color: #e8b83f;
+
+    font-size: 29px;
+    line-height: 1.2;
+
+    margin-top: 18px;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PAINÉIS
+========================================== */
+
+.fila-painel {
+    min-width: 0;
+    max-width: 100%;
+
+    background: #17181a;
+
+    border: 1px solid #353535;
+    border-radius: 12px;
+
+    padding: 25px;
+}
+
+.fila-painel-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.fila-painel-topo > div {
+    min-width: 0;
+}
+
+.fila-painel-topo h2 {
+    margin: 0 0 8px;
+
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.fila-painel-topo p {
+    color: #999999;
+    font-size: 13px;
+}
+
+/* ==========================================
+   TABELAS
+========================================== */
+
+.fila-tabela-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #666666 #252525;
+}
+
+.fila-tabela {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+}
+
+.fila-tabela th,
+.fila-tabela td {
+    padding: 16px;
+
+    text-align: left;
+    vertical-align: middle;
+
+    border-bottom: 1px solid #333333;
+
+    font-size: 13px;
+}
+
+.fila-tabela th {
+    color: #e8b83f;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.fila-tabela td {
+    color: #dddddd;
+}
+
+.fila-tabela tbody tr:hover {
+    background: #202124;
+}
+
+/* ==========================================
+   STATUS DOS ATENDIMENTOS
+========================================== */
+
+.fila-status {
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.fila-status.aguardando {
+    background: #30260f;
+    color: #e8b83f;
+}
+
+.fila-status.em-atendimento {
+    background: #15283c;
+    color: #7db4ff;
+}
+
+.fila-status.finalizado {
+    background: #153223;
+    color: #6dd79b;
+}
+
+.fila-status.desistiu {
+    background: #3b2020;
+    color: #f28d8d;
+}
+
+/* ==========================================
+   BOTÕES DAS TABELAS
+========================================== */
+
+.fila-acao {
+    background: transparent;
+
+    border: 1px solid #444444;
+    border-radius: 7px;
+
+    color: #dddddd;
+
+    padding: 8px 12px;
+    margin: 3px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.fila-acao:hover {
+    border-color: #e8b83f;
+    color: #e8b83f;
+}
+
+.botao-receber {
+    color: #e8b83f;
+    border-color: #70591d;
+}
+
+.botao-receber:hover {
+    background: #e8b83f;
+    color: #111111;
+}
+
+/* ==========================================
+   MENSAGENS
+========================================== */
+
+.fila-vazia {
+    text-align: center;
+
+    color: #888888;
+
+    font-size: 13px;
+
+    padding: 35px 15px;
+}
+
+.fila-vazia[hidden],
+.fila-modal[hidden],
+#grupoFormaPagamento[hidden] {
+    display: none;
+}
+
+/* ==========================================
+   HISTÓRICO
+========================================== */
+
+.historico-painel {
+    margin-top: 25px;
+}
+
+.historico-contador {
+    color: #e8b83f;
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.historico-filtros {
+    display: flex;
+    align-items: stretch;
+
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.historico-filtros input,
+.historico-filtros select {
+    min-height: 44px;
+
+    background: #101010;
+    color: #eeeeee;
+
+    border: 1px solid #383838;
+    border-radius: 9px;
+
+    padding: 13px;
+
+    font-size: 13px;
+    outline: none;
+}
+
+.historico-filtros input {
+    flex: 1;
+    min-width: 0;
+}
+
+.historico-filtros select {
+    min-width: 190px;
+}
+
+.historico-filtros input:focus,
+.historico-filtros select:focus {
+    border-color: #e8b83f;
+}
+
+/* ==========================================
+   STATUS DOS PAGAMENTOS
+========================================== */
+
+.pagamento-status {
+    display: inline-block;
+
+    font-size: 12px;
+
+    padding: 7px 10px;
+
+    border-radius: 7px;
+
+    white-space: nowrap;
+}
+
+.pagamento-status.pago {
+    background: #153223;
+    color: #6dd79b;
+}
+
+.pagamento-status.pendente {
+    background: #44320d;
+    color: #f0c15a;
+}
+
+.pagamento-status.nao-registrado {
+    color: #888888;
+}
+
+.pagamento-detalhe {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #999999;
+    font-size: 11px;
+}
+
+/* ==========================================
+   MODAIS CENTRALIZADOS
+========================================== */
+
+.fila-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    padding: 20px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Conteúdo do modal */
+
+.fila-modal-conteudo {
+    width: 100%;
+    max-width: 440px;
+
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    margin: auto;
+
+    background: #17181a;
+    color: #ffffff;
+
+    border: 1px solid #353535;
+    border-radius: 14px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+   CABEÇALHO DOS MODAIS
+========================================== */
+
+.fila-modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.fila-modal-topo h2 {
+    min-width: 0;
+
+    font-size: 21px;
+    line-height: 1.3;
+
+    color: #e8b83f;
+}
+
+.fila-fechar {
+    flex-shrink: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #aaaaaa;
+
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.fila-fechar:hover {
+    color: #e8b83f;
+}
+
+/* ==========================================
+   FORMULÁRIOS
+========================================== */
+
+#formCliente label,
+#formPagamento label,
+#formRecebimento label {
+    display: block;
+
+    margin: 18px 0 8px;
+
+    color: #cccccc;
+
+    font-size: 13px;
+}
+
+#formCliente input,
+#formCliente select,
+#formPagamento select,
+#formRecebimento select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 13px;
+
+    background: #090909;
+    color: #ffffff;
+
+    border: 1px solid #383838;
+    border-radius: 8px;
+
+    font-size: 14px;
+    outline: none;
+}
+
+#formCliente input:focus,
+#formCliente select:focus,
+#formPagamento select:focus,
+#formRecebimento select:focus {
+    border-color: #e8b83f;
+}
+
+/* ==========================================
+   AÇÕES DOS MODAIS
+========================================== */
+
+.fila-modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: 28px;
+}
+
+/* ==========================================
+   INFORMAÇÕES DOS PAGAMENTOS
+========================================== */
+
+#pagamentoCliente,
+#pagamentoServico,
+#recebimentoCliente,
+#recebimentoServico {
+    color: #dddddd;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin-bottom: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.pagamento-valor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    background: #101010;
+
+    border: 1px solid #423417;
+    border-radius: 10px;
+
+    padding: 18px;
+    margin: 22px 0;
+}
+
+.pagamento-valor span {
+    color: #bbbbbb;
+    font-size: 13px;
+}
+
+.pagamento-valor strong {
+    color: #e8b83f;
+
+    font-size: 23px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .fila-indicadores {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    .fila-conteudo {
+        padding: 25px;
+    }
+
+    .fila-card {
+        padding: 20px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .fila-conteudo {
+        width: 100%;
+        min-width: 0;
+
+        padding: 20px 14px 30px;
+    }
+
+    /* Cabeçalho */
+
+    .fila-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .fila-cabecalho h1 {
+        font-size: 24px;
+    }
+
+    .fila-cabecalho p {
+        font-size: 13px;
+    }
+
+    #btnNovoCliente {
+        align-self: flex-start;
+    }
+
+    /* Indicadores */
+
+    .fila-indicadores {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .fila-card {
+        min-height: 105px;
+        padding: 16px 12px;
+    }
+
+    .fila-card span {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .fila-card strong {
+        font-size: clamp(19px, 5vw, 26px);
+        margin-top: 12px;
+    }
+
+    /* Painéis */
+
+    .fila-painel {
+        padding: 15px 12px;
+        border-radius: 12px;
+    }
+
+    .fila-painel-topo {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .fila-painel-topo h2 {
+        font-size: 18px;
+    }
+
+    #btnChamarProximo {
+        align-self: flex-start;
+    }
+
+    /* Tabelas */
+
+    .fila-tabela-container {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+    }
+
+    .fila-tabela {
+        min-width: 750px;
+    }
+
+    .fila-tabela th,
+    .fila-tabela td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    /* Histórico */
+
+    .historico-filtros {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .historico-filtros input,
+    .historico-filtros select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .historico-contador {
+        align-self: flex-start;
+    }
+
+    /* Modais */
+
+    .fila-modal {
+        padding: 12px;
+    }
+
+    .fila-modal-conteudo {
+        width: 100%;
+        max-width: 440px;
+
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .fila-modal-topo h2 {
+        font-size: 19px;
+    }
+
+    .fila-modal-acoes {
+        flex-direction: column;
+    }
+
+    .fila-modal-acoes button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Pagamentos */
+
+    .pagamento-valor {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+    }
+
+    .pagamento-valor strong {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .fila-conteudo {
+        padding: 16px 12px 24px;
+    }
+
+    .fila-card {
+        padding: 13px 10px;
+    }
+
+    .fila-card span {
+        font-size: 12px;
+    }
+
+    .fila-card strong {
+        font-size: 19px;
+    }
+
+    .fila-painel {
+        padding: 13px 10px;
+    }
+
+    .fila-modal {
+        padding: 10px;
+    }
+
+    .fila-modal-conteudo {
+        max-height: calc(100dvh - 20px);
+        padding: 16px 12px;
+    }
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .botao-dourado,
+    .botao-secundario,
+    .fila-card,
+    .fila-acao {
+        transition: none;
+    }
+}

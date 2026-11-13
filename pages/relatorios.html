@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-acesso">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Relatórios | Oficina do Corte</title>
+
+    <!-- PROTEÇÃO ADMINISTRATIVA -->
+    <style>
+        html.verificando-acesso body {
+            visibility: hidden;
+        }
+    </style>
+
+    <script
+        type="module"
+        src="../js/proteger-admin.js">
+    </script>
+
+    <!-- CSS GLOBAL DO PAINEL -->
+    <link
+        rel="stylesheet"
+        href="../css/sidebar.css">
+
+    <link
+        rel="stylesheet"
+        href="../css/navegacao.css">
+
+    <!-- CSS EXCLUSIVO DE RELATÓRIOS -->
+    <link
+        rel="stylesheet"
+        href="../css/relatorios.css"
+        id="estiloModulo">
+
+    <link rel="icon" type="image/png" href="../assets/logo.png">    
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MENU LATERAL -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img
+                src="../assets/logo.png"
+                alt="Oficina do Corte">
+
+            <h2>Oficina do Corte</h2>
+
+            <p>Painel Administrativo</p>
+        </div>
+
+        <nav class="menu"
+             aria-label="Menu administrativo">
+
+            <a href="dashboard.html">
+                ⌂ Dashboard
+            </a>
+
+            <a href="agendamentos.html">
+                ▦ Agendamentos
+            </a>
+
+            <a href="clientes.html">
+                ♙ Clientes
+            </a>
+
+            <a href="fila.html">
+                ♧ Fila de Espera
+            </a>
+
+            <a href="servicos.html">
+                ✂ Serviços
+            </a>
+
+            <a href="financeiro.html">
+                $ Financeiro
+            </a>
+
+            <a
+                href="relatorios.html"
+                class="ativo"
+                aria-current="page">
+                ▥ Relatórios
+            </a>
+
+            <a href="configuracoes.html">
+                ⚙ Configurações
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- CONTEÚDO DOS RELATÓRIOS -->
+
+    <main class="relatorios-conteudo">
+
+        <header class="relatorios-cabecalho">
+
+            <div>
+                <span class="relatorios-etiqueta">
+                    ANÁLISE DE DESEMPENHO
+                </span>
+
+                <h1>Relatórios</h1>
+
+                <p>
+                    Acompanhe os resultados da barbearia
+                    com base nos atendimentos e pagamentos.
+                </p>
+            </div>
+
+            <button
+                id="btnExportar"
+                class="relatorios-botao"
+                type="button">
+                ↓ Exportar CSV
+            </button>
+
+        </header>
+
+        <!-- FILTROS -->
+
+        <section class="relatorios-filtros">
+
+            <label>
+                Período
+
+                <select id="filtroPeriodo">
+                    <option value="mes">Este mês</option>
+                    <option value="hoje">Hoje</option>
+                    <option value="7dias">
+                        Últimos 7 dias
+                    </option>
+                    <option value="30dias">
+                        Últimos 30 dias
+                    </option>
+                    <option value="todos">
+                        Todo o histórico
+                    </option>
+                    <option value="personalizado">
+                        Personalizado
+                    </option>
+                </select>
+            </label>
+
+            <label
+                class="filtro-data"
+                id="grupoInicio"
+                hidden>
+
+                Data inicial
+
+                <input
+                    type="date"
+                    id="dataInicio">
+            </label>
+
+            <label
+                class="filtro-data"
+                id="grupoFim"
+                hidden>
+
+                Data final
+
+                <input
+                    type="date"
+                    id="dataFim">
+            </label>
+
+            <button
+                id="btnAtualizarRelatorios"
+                type="button"
+                class="relatorios-botao secundario">
+                ↻ Atualizar
+            </button>
+
+        </section>
+
+        <!-- INDICADORES -->
+
+        <section class="relatorios-cards">
+
+            <article class="relatorio-card">
+                <span>Faturamento recebido</span>
+
+                <strong id="indicadorRecebido">
+                    R$ 0,00
+                </strong>
+
+                <small>
+                    Recebimentos no período
+                </small>
+            </article>
+
+            <article class="relatorio-card">
+                <span>Valores pendentes</span>
+
+                <strong id="indicadorPendente">
+                    R$ 0,00
+                </strong>
+
+                <small>
+                    Atendimentos concluídos não pagos
+                </small>
+            </article>
+
+            <article class="relatorio-card">
+                <span>Atendimentos concluídos</span>
+
+                <strong id="indicadorAtendimentos">
+                    0
+                </strong>
+
+                <small>
+                    Serviços finalizados no período
+                </small>
+            </article>
+
+            <article class="relatorio-card">
+                <span>Ticket médio recebido</span>
+
+                <strong id="indicadorTicket">
+                    R$ 0,00
+                </strong>
+
+                <small>
+                    Valor médio por pagamento
+                </small>
+            </article>
+
+        </section>
+
+        <!-- GRÁFICOS E RESUMOS -->
+
+        <section class="relatorios-grade">
+
+            <article class="relatorios-painel">
+
+                <h2>Evolução do faturamento</h2>
+
+                <p>
+                    Recebimentos agrupados por dia.
+                </p>
+
+                <div
+                    id="graficoFaturamento"
+                    class="grafico-faturamento">
+                </div>
+
+            </article>
+
+            <article class="relatorios-painel">
+
+                <h2>Formas de pagamento</h2>
+
+                <p>
+                    Valores recebidos no período.
+                </p>
+
+                <div class="metodos-relatorio">
+
+                    <div>
+                        <span>Pix</span>
+                        <strong id="valorPix">
+                            R$ 0,00
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Dinheiro</span>
+                        <strong id="valorDinheiro">
+                            R$ 0,00
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Cartão</span>
+                        <strong id="valorCartao">
+                            R$ 0,00
+                        </strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <article class="relatorios-painel">
+
+                <h2>Origem dos atendimentos</h2>
+
+                <p>
+                    Serviços concluídos por modalidade.
+                </p>
+
+                <div class="origens-relatorio">
+
+                    <div>
+                        <span>Agendamentos</span>
+                        <strong id="totalAgendados">
+                            0
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Fila de espera</span>
+                        <strong id="totalPresenciais">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <article class="relatorios-painel">
+
+                <h2>Serviços mais vendidos</h2>
+
+                <p>
+                    Ranking por quantidade de
+                    atendimentos concluídos.
+                </p>
+
+                <div id="rankingServicos"></div>
+
+            </article>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+
+        <section
+            class="relatorios-painel relatorios-historico">
+
+            <div class="historico-topo">
+
+                <div>
+                    <h2>Histórico de recebimentos</h2>
+
+                    <p>
+                        Pagamentos registrados no período.
+                    </p>
+                </div>
+
+                <strong id="contadorRegistros">
+                    0 registros
+                </strong>
+
+            </div>
+
+            <div class="relatorios-tabela-container">
+
+                <table class="relatorios-tabela">
+
+                    <thead>
+                        <tr>
+                            <th>DATA</th>
+                            <th>CLIENTE</th>
+                            <th>SERVIÇO</th>
+                            <th>ORIGEM</th>
+                            <th>FORMA</th>
+                            <th>VALOR</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="corpoRelatorios">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p
+                id="relatoriosVazio"
+                class="relatorios-vazio"
+                hidden>
+                Nenhum pagamento encontrado neste período.
+            </p>
+
+        </section>
+
+        <p
+            id="mensagemRelatorios"
+            class="relatorios-aviso"
+            role="status"
+            aria-live="polite">
+            Carregando relatórios...
+        </p>
+
+    </main>
+
+</div>
+
+<!-- SCRIPTS -->
+
+<script
+    type="module"
+    src="../js/relatorios.js">
+</script>
+
+<script src="../js/navegacao.js"></script>
+
+</body>
+</html>

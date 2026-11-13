@@ -1,0 +1,612 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   MENU LATERAL PADRONIZADO
+========================================== */
+
+:root {
+    --sidebar-largura: 260px;
+    --sidebar-fundo: #101113;
+    --sidebar-dourado: #e3b341;
+    --sidebar-texto: #f5f5f5;
+    --sidebar-secundario: #aaaaaa;
+    --sidebar-borda: #303030;
+}
+
+/* ==========================================
+   ESTRUTURA DO PAINEL
+========================================== */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* ==========================================
+   MENU LATERAL
+========================================== */
+
+.app > .sidebar {
+    box-sizing: border-box;
+
+    position: sticky;
+    top: 0;
+
+    width: var(--sidebar-largura);
+    min-width: var(--sidebar-largura);
+    max-width: var(--sidebar-largura);
+
+    height: 100vh;
+    flex: 0 0 var(--sidebar-largura);
+
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 20px 15px;
+
+    background: var(--sidebar-fundo);
+    border-right: 1px solid var(--sidebar-borda);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: none;
+}
+
+.app > .sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==========================================
+   LOGO E IDENTIDADE VISUAL
+========================================== */
+
+.app > .sidebar .marca,
+.app > .sidebar .logo {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    height: 156px;
+    min-height: 156px;
+
+    margin: 0 0 24px;
+    padding: 0;
+
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.app > .sidebar .marca img,
+.app > .sidebar .logo img {
+    display: block;
+
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 10px;
+    padding: 0;
+
+    object-fit: contain;
+}
+
+.app > .sidebar .marca h2,
+.app > .sidebar .logo h2 {
+    margin: 0 0 6px;
+    padding: 0;
+
+    color: var(--sidebar-dourado);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.app > .sidebar .marca span,
+.app > .sidebar .marca p,
+.app > .sidebar .logo span,
+.app > .sidebar .logo p {
+    display: block;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--sidebar-secundario);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+/* ==========================================
+   NAVEGAÇÃO
+========================================== */
+
+.app > .sidebar nav,
+.app > .sidebar .menu {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+/* ==========================================
+   LINKS DO MENU
+========================================== */
+
+.app > .sidebar nav a,
+.app > .sidebar .menu a {
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+
+    margin: 0;
+    padding: 0 14px;
+
+    gap: 10px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--sidebar-texto);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: normal;
+
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+
+    flex-shrink: 0;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+/* ==========================================
+   ÍCONES
+========================================== */
+
+.app > .sidebar nav a svg,
+.app > .sidebar nav a i,
+.app > .sidebar .menu a svg,
+.app > .sidebar .menu a i {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   ITEM ATIVO
+========================================== */
+
+.app > .sidebar nav a.ativo,
+.app > .sidebar nav a[aria-current="page"],
+.app > .sidebar .menu a.ativo,
+.app > .sidebar .menu a[aria-current="page"] {
+    background: rgba(227, 179, 65, 0.19);
+    color: var(--sidebar-dourado);
+
+    border-color: rgba(227, 179, 65, 0.15);
+
+    font-weight: 700;
+}
+
+/* ==========================================
+   HOVER
+========================================== */
+
+.app > .sidebar nav a:hover,
+.app > .sidebar .menu a:hover {
+    background: rgba(227, 179, 65, 0.12);
+    color: var(--sidebar-dourado);
+}
+
+.app > .sidebar nav a.ativo:hover,
+.app > .sidebar .menu a.ativo:hover {
+    background: rgba(227, 179, 65, 0.23);
+}
+
+/* ==========================================
+   RODAPÉ DO MENU
+========================================== */
+
+.app > .sidebar .sidebar-footer {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+
+    margin-top: auto;
+    padding-top: 20px;
+
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.app > .sidebar .sidebar-footer a {
+    display: flex;
+    align-items: center;
+
+    min-height: 42px;
+    margin: 0;
+    padding: 0 12px;
+
+    color: var(--sidebar-dourado);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    text-decoration: none;
+}
+
+.app > .sidebar .sidebar-footer a:hover {
+    color: #f5cc6a;
+}
+
+/* ==========================================
+   BOTÃO SAIR
+========================================== */
+
+.app > .sidebar #btnSairAdmin,
+.app > .sidebar .btn-sair {
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin: 0;
+    padding: 10px 14px;
+
+    border: 1px solid var(--sidebar-dourado);
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--sidebar-dourado);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.app > .sidebar #btnSairAdmin:hover,
+.app > .sidebar .btn-sair:hover {
+    background: rgba(227, 179, 65, 0.12);
+}
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
+
+.app > main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+.app > .sidebar a:focus-visible,
+.app > .sidebar button:focus-visible {
+    outline: 2px solid var(--sidebar-dourado);
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 700px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .app > .sidebar {
+        position: relative;
+
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+
+        height: auto;
+        min-height: 0;
+
+        flex: 0 0 auto;
+
+        padding: 15px;
+
+        border-right: 0;
+        border-bottom: 1px solid var(--sidebar-borda);
+    }
+
+    .app > .sidebar .marca,
+    .app > .sidebar .logo {
+        height: auto;
+        min-height: 0;
+        margin-bottom: 15px;
+    }
+
+    .app > .sidebar .marca img,
+    .app > .sidebar .logo img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .app > .sidebar nav,
+    .app > .sidebar .menu {
+        flex-direction: row;
+        gap: 6px;
+
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .app > .sidebar nav a,
+    .app > .sidebar .menu a {
+        width: auto;
+        min-width: max-content;
+        height: 42px;
+        min-height: 42px;
+
+        padding: 0 12px;
+    }
+
+    .app > .sidebar .sidebar-footer {
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+}
+
+
+/* ==========================================
+   OFICINA DO CORTE
+   CORREÇÃO DO MENU MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    /* Estrutura principal */
+    .app {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Cabeçalho administrativo */
+    .app > .sidebar {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+
+        padding: 15px 0 0;
+
+        overflow: visible;
+
+        border-right: none;
+        border-bottom: 1px solid #303030;
+    }
+
+    /* Logo e nome da barbearia */
+    .app > .sidebar .marca,
+    .app > .sidebar .logo {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        margin: 0 0 16px;
+        padding: 0 15px;
+
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Navegação horizontal */
+    .app > .sidebar nav,
+    .app > .sidebar .menu {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: flex-start;
+        align-items: center;
+
+        width: 100%;
+        min-width: 0;
+
+        gap: 8px;
+        margin: 0;
+        padding: 0 15px 12px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        box-sizing: border-box;
+
+        scrollbar-width: thin;
+        scrollbar-color: #e3b341 #101113;
+
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    /* Links do menu */
+    .app > .sidebar nav a,
+    .app > .sidebar .menu a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: max-content;
+        min-width: max-content;
+
+        height: 42px;
+        min-height: 42px;
+
+        padding: 0 13px;
+
+        flex: 0 0 auto;
+
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    /* Item selecionado */
+    .app > .sidebar nav a.ativo,
+    .app > .sidebar nav a[aria-current="page"],
+    .app > .sidebar .menu a.ativo,
+    .app > .sidebar .menu a[aria-current="page"] {
+        background: rgba(227, 179, 65, 0.19);
+        color: #e3b341;
+        border-color: rgba(227, 179, 65, 0.25);
+    }
+
+    /* Rodapé do menu */
+    .app > .sidebar .sidebar-footer {
+        width: 100%;
+        margin: 0;
+        padding: 10px 15px;
+    }
+
+    /* Área de conteúdo */
+    .app > main {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+}
+
+
+/* ==========================================
+   OFICINA DO CORTE
+   MENU MINIMALISTA - RODAPÉ
+========================================== */
+
+/* Rodapé discreto no desktop */
+
+.app > .sidebar .sidebar-footer {
+    margin-top: auto;
+    padding: 18px 8px 8px;
+    gap: 0;
+
+    border-top: 1px solid #282828;
+}
+
+/* Oculta o link de voltar ao início */
+
+.app > .sidebar .sidebar-footer > a {
+    display: none;
+}
+
+/* Botão sair com aparência minimalista */
+
+.app > .sidebar #btnSairAdmin,
+.app > .sidebar .btn-sair {
+    min-height: 38px;
+    padding: 9px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #888888;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.app > .sidebar #btnSairAdmin:hover,
+.app > .sidebar .btn-sair:hover {
+    color: #e3b341;
+    background: rgba(227, 179, 65, 0.08);
+}
+
+/* Esconde o rodapé no celular */
+
+@media (max-width: 700px) {
+    .app > .sidebar .sidebar-footer {
+        display: none;
+    }
+}
+
+
+/* ==========================================
+   RODAPÉ MINIMALISTA
+========================================== */
+
+.app > .sidebar .sidebar-footer {
+    margin-top: auto;
+    padding: 18px 8px 8px;
+    gap: 0;
+
+    border-top: 1px solid #282828;
+    align-items: center;
+}
+
+.app > .sidebar .sidebar-rodape {
+    color: #777777;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .app > .sidebar .sidebar-footer {
+        display: none;
+    }
+}

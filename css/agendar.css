@@ -1,0 +1,221 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    border-bottom: 1px solid #493817;
+}
+
+.voltar {
+    color: #f3cf75;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f3cf75;
+    font-weight: bold;
+}
+
+.marca img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.container {
+    max-width: 750px;
+    margin: 45px auto;
+    padding: 0 20px 110px;
+}
+
+.etapa {
+    color: #d9a72e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.cabecalho h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.cabecalho p:last-child {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.progresso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 35px 0;
+}
+
+.passo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #777;
+    font-size: 12px;
+}
+
+.passo:first-letter {
+    font-weight: bold;
+}
+
+.passo {
+    position: relative;
+}
+
+.passo.ativo {
+    color: #f3cf75;
+}
+
+.passo::first-line {
+    color: inherit;
+}
+
+.linha {
+    flex: 1;
+    height: 1px;
+    background: #454545;
+    margin: 0 10px;
+}
+
+.servicos h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.lista-servicos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.servico {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: #17191c;
+    border: 1px solid #393939;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.servico:hover {
+    border-color: #d9a72e;
+}
+
+.servico.selecionado {
+    border: 1px solid #e5b63f;
+    background: #211b0e;
+}
+
+.servico-icone {
+    font-size: 27px;
+    color: #f3cf75;
+}
+
+.servico-info {
+    flex: 1;
+}
+
+.servico-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.servico-info p {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.servico-preco {
+    color: #f3cf75;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.selecionado-icon {
+    color: #f3cf75;
+    font-size: 20px;
+}
+
+.resumo {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 6%;
+    background: #111;
+    border-top: 1px solid #493817;
+}
+
+.resumo span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.resumo button {
+    padding: 14px 28px;
+    color: #17120a;
+    background: #d9a72e;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.resumo button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin-top: 30px;
+    }
+
+    .cabecalho h1 {
+        font-size: 26px;
+    }
+
+    .servico {
+        padding: 14px;
+    }
+
+    .resumo {
+        padding: 15px;
+    }
+
+    .resumo button {
+        padding: 13px 20px;
+    }
+}

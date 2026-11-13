@@ -1,0 +1,576 @@
+
+/* ==========================================
+   OFICINA DO CORTE
+   MEUS AGENDAMENTOS - ÁREA DO CLIENTE
+========================================== */
+
+:root {
+    --fundo: #090909;
+    --painel: #17181a;
+    --painel-claro: #202124;
+    --dourado: #e3b341;
+    --dourado-claro: #f3c64c;
+    --texto: #f5f5f5;
+    --secundario: #aaaaaa;
+    --borda: #353535;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.topo {
+    width: 100%;
+    min-height: 76px;
+    padding: 14px clamp(20px, 6vw, 85px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #080808;
+    border-bottom: 1px solid #493715;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.marca span {
+    color: var(--dourado);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.perfil {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--dourado);
+    color: #111;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
+
+.conteudo {
+    width: min(100% - 32px, 760px);
+    margin: 0 auto;
+    padding: 35px 0 110px;
+}
+
+.cabecalho-pagina {
+    margin-bottom: 28px;
+}
+
+.voltar {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 28px;
+
+    color: var(--dourado);
+    font-size: 13px;
+}
+
+.voltar:hover {
+    color: var(--dourado-claro);
+}
+
+.subtitulo {
+    margin: 0 0 10px;
+
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.cabecalho-pagina h1 {
+    margin: 0 0 10px;
+    color: var(--texto);
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.descricao {
+    margin: 0;
+    color: var(--secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   CARTÕES DE RESUMO
+========================================== */
+
+.resumo-agendamentos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 38px;
+}
+
+.resumo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 22px;
+    min-width: 0;
+
+    background: var(--painel);
+    border: 1px solid #69521f;
+    border-radius: 12px;
+}
+
+.resumo-card span {
+    color: #cccccc;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.resumo-card strong {
+    color: var(--dourado);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ==========================================
+   SEÇÕES DE AGENDAMENTOS
+========================================== */
+
+.secao-agendamentos {
+    margin-bottom: 35px;
+}
+
+.secao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 16px;
+}
+
+.secao-topo h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.indicador-secao {
+    color: var(--dourado);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.lista-agendamentos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 70px;
+}
+
+/* ==========================================
+   CARTÃO DE AGENDAMENTO
+========================================== */
+
+.card-agendamento {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 20px;
+
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.card-agendamento:hover {
+    border-color: #7c612a;
+}
+
+.card-agendamento-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.card-agendamento-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.card-agendamento-icone {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #2a2b2e;
+    border: 1px solid #3a3a3a;
+    border-radius: 50%;
+
+    color: var(--dourado);
+    font-size: 20px;
+}
+
+.card-agendamento-detalhes {
+    min-width: 0;
+}
+
+.card-agendamento-detalhes strong {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--texto);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.card-agendamento-detalhes span {
+    display: block;
+
+    color: var(--secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.card-agendamento-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding-top: 13px;
+    border-top: 1px solid var(--borda);
+}
+
+.card-agendamento-preco {
+    color: var(--dourado);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   STATUS DOS AGENDAMENTOS
+========================================== */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 10px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-confirmado {
+    color: #a3f5c4;
+    background: #124a32;
+}
+
+.status-concluido {
+    color: #a9d4ff;
+    background: #183a5a;
+}
+
+.status-cancelado {
+    color: #ffaaaa;
+    background: #542424;
+}
+
+.status-falta {
+    color: #ffdb9b;
+    background: #60401c;
+}
+
+.status-pendente {
+    color: #f5d58a;
+    background: #514018;
+}
+
+/* ==========================================
+   MENSAGENS
+========================================== */
+
+.mensagem-lista {
+    margin: 0;
+    padding: 22px;
+
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    color: var(--secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mensagem-erro {
+    color: #ffaaaa;
+    border-color: #693333;
+}
+
+/* ==========================================
+   NOVO AGENDAMENTO
+========================================== */
+
+.area-novo-agendamento {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.botao-agendar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 13px 24px;
+
+    background: var(--dourado);
+    color: #111;
+
+    border: 1px solid var(--dourado);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.botao-agendar:hover {
+    background: var(--dourado-claro);
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   MENU INFERIOR
+========================================== */
+
+.menu-inferior {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(30px, 7vw, 95px);
+
+    min-height: 72px;
+    padding: 10px 16px;
+
+    background: #111111;
+    border-top: 1px solid #493715;
+}
+
+.menu-inferior a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 75px;
+
+    color: #eeeeee;
+    font-size: 11px;
+    text-align: center;
+}
+
+.menu-inferior a span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.menu-inferior a:hover,
+.menu-inferior a.ativo {
+    color: var(--dourado);
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--dourado);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .topo {
+        min-height: 68px;
+        padding: 12px 18px;
+    }
+
+    .marca img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .marca span {
+        font-size: 14px;
+    }
+
+    .conteudo {
+        width: calc(100% - 30px);
+        padding-top: 25px;
+        padding-bottom: 110px;
+    }
+
+    .cabecalho-pagina h1 {
+        font-size: 25px;
+    }
+
+    .resumo-agendamentos {
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .resumo-card {
+        padding: 16px;
+    }
+
+    .resumo-card span {
+        font-size: 12px;
+    }
+
+    .resumo-card strong {
+        font-size: 27px;
+    }
+
+    .secao-topo h2 {
+        font-size: 16px;
+    }
+
+    .card-agendamento {
+        padding: 15px;
+    }
+
+    .card-agendamento-topo {
+        align-items: flex-start;
+    }
+
+    .status {
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    .menu-inferior {
+        gap: 15px;
+        justify-content: space-around;
+        padding-bottom: max(
+            10px,
+            env(safe-area-inset-bottom)
+        );
+    }
+
+    .menu-inferior a {
+        min-width: 70px;
+    }
+
+    .botao-agendar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .card-agendamento-topo {
+        flex-wrap: wrap;
+    }
+
+    .resumo-card {
+        padding: 13px;
+    }
+
+    .resumo-card strong {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-agendamento,
+    .botao-agendar {
+        transition: none;
+    }
+}
