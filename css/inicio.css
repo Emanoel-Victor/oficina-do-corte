@@ -31,6 +31,9 @@
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+
     background: var(--fundo);
     color: var(--texto);
 
@@ -148,6 +151,8 @@ body {
 ====================================== */
 
 .conteudo {
+    flex: 1;
+
     width: 100%;
     max-width: 850px;
 
@@ -390,11 +395,17 @@ body {
 
     gap: 90px;
 
+    width: 100%;
+
+    margin-top: auto;
+
     padding: 18px;
 
     background: #111111;
 
     border-top: 1px solid var(--borda-dourada);
+
+    flex-shrink: 0;
 }
 
 .menu-inferior a {
@@ -569,7 +580,7 @@ body {
         font-size: 10px;
     }
 
-    /* MENU FIXO */
+    /* MENU FIXO NO CELULAR */
 
     .menu-inferior {
         position: fixed;
@@ -582,6 +593,8 @@ body {
         justify-content: space-around;
 
         gap: 0;
+
+        margin-top: 0;
 
         padding:
             13px
