@@ -713,3 +713,38 @@
         font-size: 16px;
     }
 }
+
+
+/* ==========================================
+   CORREÇÃO DOS CAMPOS DE HORÁRIO NO IPHONE
+   SAFARI IOS - CONFIGURAÇÕES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .config-periodos,
+    .config-periodo {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .config-periodo input[type="time"] {
+        display: block;
+        box-sizing: border-box;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        margin: 0;
+
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    .config-periodo input[type="time"]::-webkit-date-and-time-value {
+        min-width: 0;
+        text-align: left;
+    }
+}
