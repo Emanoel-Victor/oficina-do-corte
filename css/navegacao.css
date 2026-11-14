@@ -6,37 +6,72 @@
 ========================================== */
 
 /* ==========================================
-   1. ESTRUTURA GLOBAL
+   1. CONFIGURAÇÕES GLOBAIS
 ========================================== */
 
-html,
-body {
-    margin: 0;
-    min-height: 100%;
-    background: #090909;
-}
-
 html {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100%;
+    width: 100%;
+
+    background: #090909;
+
     scrollbar-gutter: stable;
 }
 
+body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    width: 100%;
+    min-width: 0;
+
+    background: #090909;
+}
+
+/* Dimensionamento consistente */
+
+html,
+body,
+.app,
+.app > .sidebar,
+.app > main {
+    box-sizing: border-box;
+}
+
 /* ==========================================
-   2. ESTRUTURA DO PAINEL
+   2. ESTRUTURA PRINCIPAL
 ========================================== */
 
 .app {
     display: flex;
-    min-height: 100vh;
+    align-items: stretch;
+
     width: 100%;
     min-width: 0;
+    max-width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
 }
+
+/* Sidebar */
 
 .app > .sidebar {
     flex-shrink: 0;
 }
 
+/* Conteúdo administrativo */
+
 .app > main {
     flex: 1 1 auto;
+
+    width: 100%;
     min-width: 0;
     max-width: 100%;
 
@@ -68,6 +103,7 @@ html {
     position: fixed;
 
     top: 50%;
+
     left: calc(
         50% + var(--sidebar-largura, 260px) / 2
     );
@@ -103,10 +139,34 @@ html.verificando-acesso .app > main {
 }
 
 /* ==========================================
-   6. RESPONSIVIDADE - TABLETS
+   6. ELEMENTOS INTERNOS
 ========================================== */
 
-@media (max-width: 900px) and (min-width: 701px) {
+/*
+   Evita que imagens e mídias ultrapassem
+   seus contêineres.
+*/
+
+.app > main img,
+.app > main video,
+.app > main canvas {
+    max-width: 100%;
+}
+
+/*
+   Permite que contêineres flexíveis
+   e grids principais encolham.
+*/
+
+.app > main {
+    overflow-wrap: break-word;
+}
+
+/* ==========================================
+   7. TABLETS
+========================================== */
+
+@media (min-width: 701px) and (max-width: 900px) {
 
     .app > main {
         min-width: 0;
@@ -114,19 +174,26 @@ html.verificando-acesso .app > main {
 }
 
 /* ==========================================
-   7. RESPONSIVIDADE - CELULARES
+   8. CELULARES
 ========================================== */
 
 @media (max-width: 700px) {
 
+    html {
+        scrollbar-gutter: auto;
+    }
+
     .app {
         flex-direction: column;
+
         width: 100%;
         min-width: 0;
+        max-width: 100%;
     }
 
     .app > .sidebar {
         flex: 0 0 auto;
+
         width: 100%;
         min-width: 0;
         max-width: 100%;
@@ -134,10 +201,13 @@ html.verificando-acesso .app > main {
 
     .app > main {
         flex: 1 1 auto;
+
         width: 100%;
         min-width: 0;
         max-width: 100%;
     }
+
+    /* Centraliza o indicador de carregamento */
 
     .app.app-navegando::after {
         left: 50%;
@@ -146,7 +216,7 @@ html.verificando-acesso .app > main {
 }
 
 /* ==========================================
-   8. ACESSIBILIDADE
+   9. ACESSIBILIDADE
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
