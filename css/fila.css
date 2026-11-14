@@ -1014,3 +1014,120 @@
         transition: none;
     }
 }
+
+
+/* ==========================================
+   21. CORREÇÃO DO MODAL NO IPHONE
+   FILA DE ESPERA - OFICINA DO CORTE
+========================================== */
+
+@media (max-width: 700px) {
+
+    /* Fundo do modal */
+
+    .fila-modal {
+        position: fixed;
+        inset: 0;
+
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+
+        padding: 20px 16px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        overflow-y: auto;
+    }
+
+    /* Janela centralizada */
+
+    .fila-modal-conteudo {
+        width: 100%;
+        max-width: 400px;
+        min-width: 0;
+
+        max-height: calc(100dvh - 40px);
+
+        margin: auto;
+        padding: 24px 20px;
+
+        border-radius: 16px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    /* Título */
+
+    .fila-modal-topo {
+        margin-bottom: 20px;
+    }
+
+    .fila-modal-topo h2 {
+        margin: 0;
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    /* Impede o zoom automático do Safari */
+
+    #formCliente input,
+    #formCliente select,
+    #formPagamento select,
+    #formRecebimento select {
+        width: 100%;
+        min-width: 0;
+
+        min-height: 46px;
+
+        font-size: 16px;
+
+        padding: 12px 13px;
+    }
+
+    /* Labels proporcionais */
+
+    #formCliente label,
+    #formPagamento label,
+    #formRecebimento label {
+        font-size: 13px;
+        margin: 15px 0 8px;
+    }
+
+    /* Botões organizados */
+
+    .fila-modal-acoes {
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .fila-modal-acoes button {
+        width: 100%;
+        min-height: 46px;
+
+        font-size: 14px;
+    }
+}
+
+/* ==========================================
+   22. TELAS MUITO PEQUENAS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .fila-modal {
+        padding: 12px;
+    }
+
+    .fila-modal-conteudo {
+        padding: 20px 14px;
+
+        max-height: calc(100dvh - 24px);
+    }
+}
