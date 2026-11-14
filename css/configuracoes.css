@@ -668,3 +668,48 @@
         transition: none;
     }
 }
+
+
+/* ==========================================
+   CORREÇÃO MOBILE - CAMPOS DE HORÁRIO
+========================================== */
+
+.config-conteudo,
+.config-card,
+.config-dia,
+.config-periodos,
+.config-periodo {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.config-periodo input[type="time"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+
+    .config-periodos {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .config-periodo {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .config-periodo input[type="time"] {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 10px 8px;
+        font-size: 16px;
+    }
+}

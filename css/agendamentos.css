@@ -1061,3 +1061,94 @@ dialog:not([open]) {
         transition: none;
     }
 }
+
+
+/* ==========================================
+   CORREÇÃO MOBILE - FILTROS DE AGENDAMENTOS
+========================================== */
+
+@media (max-width: 700px) {
+
+    /* Mantém o painel dentro da tela */
+
+    .painel,
+    .filtros {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Organiza os filtros em uma coluna */
+
+    .filtros {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    /* Padroniza a largura de todos os campos */
+
+    .filtros input,
+    .filtros select,
+    .filtros button {
+        display: block;
+        flex: 0 0 auto;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        box-sizing: border-box;
+    }
+
+    /* Corrige o campo de data no celular */
+
+    #filtroData {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        min-height: 44px;
+        padding: 10px 8px;
+
+        font-size: 16px;
+        color-scheme: dark;
+    }
+
+    /* Alinha o botão Limpar filtros */
+
+    .filtros button {
+        min-height: 44px;
+        margin: 0;
+        padding: 11px 12px;
+
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+
+/* ALINHAMENTO DOS ÍCONES DOS FILTROS */
+
+@media (max-width: 700px) {
+
+    #filtroStatus,
+    #filtroData {
+        width: 100%;
+        height: 44px;
+        min-height: 44px;
+        box-sizing: border-box;
+        padding: 10px 12px;
+    }
+
+    #filtroStatus {
+        padding-right: 12px;
+    }
+
+    #filtroData {
+        padding-right: 12px;
+        color-scheme: dark;
+    }
+}
+
