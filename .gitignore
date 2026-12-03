@@ -19,7 +19,18 @@ node_modules/
 # Arquivos do sistema
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 # Arquivos de build
 dist/
 build/
+
+# Cache
+.cache/
+.vite/
+
+# Cobertura de testes
+coverage/
+
+# Configurações locais da Vercel
+.vercel/
